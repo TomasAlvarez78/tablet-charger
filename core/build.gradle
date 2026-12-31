@@ -6,6 +6,18 @@ tasks.withType(JavaCompile).configureEach {
     options.release = 8
 }
 
+// As inputs, the tests run again when the code of any module changes, not only of core.
+// Not inputs.dir: it fails when a folder doesn't exist, and a module may have no code or no tests.
+tasks.withType(Test).configureEach {
+    ['core', 'app'].each { module ->
+        ['main', 'test'].each { sourceSet ->
+            def folder = rootProject.file("$module/src/$sourceSet")
+            inputs.files(folder).withPropertyName("$module.$sourceSet").withPathSensitivity(PathSensitivity.RELATIVE)
+            systemProperty "xoom.$module.$sourceSet", folder.path
+        }
+    }
+}
+
 dependencies {
     testImplementation 'junit:junit:4.13.2'
 }

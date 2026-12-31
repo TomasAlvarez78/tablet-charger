@@ -10,7 +10,7 @@ En cada tarea, los tests se escriben después del código y van en el mismo comm
 
 ## 2. Controles
 
-- [ ] 2.1 Pasarles a los tests de `core` las carpetas de código de los dos módulos, declaradas como entradas para que un cambio en `app` los repita. Después, `ArchitectureTest` con las reglas de `design.md` y un ejemplo por cada escenario de módulos, carpetas, ciclos y tamaño. Se verifica con `./gradlew check` y los tests que nombra la spec
+- [x] 2.1 Pasarles a los tests de `core` las carpetas de código de los dos módulos, declaradas como entradas para que un cambio en `app` los repita. Después, `ArchitectureTest` con las reglas de `design.md` y un ejemplo por cada escenario de módulos, carpetas, ciclos y tamaño. Se verifica con `./gradlew check` y los tests que nombra la spec
 - [ ] 2.2 Pasarles a los tests de `app` la lista de dependencias resueltas de los dos módulos. Después, `LimitsTest` con las dependencias y los permisos aceptados. Se verifica con `./gradlew check` y `LimitsTest`: `hasOnlyAcceptedDependencies`, `rejectsANewDependency`, `asksForNoPermissions`, `rejectsANewPermission`
 
 ## 3. Documentación
