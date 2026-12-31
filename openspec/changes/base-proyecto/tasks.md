@@ -5,7 +5,7 @@ En cada tarea, los tests se escriben después del código y van en el mismo comm
 
 ## 1. App mínima
 
-- [ ] 1.1 Crear el wrapper de Gradle 8.13, los módulos `core` y `app`, y una APK sin pantallas con `minSdk 15` y firma v1, según `design.md`. `check` arma la APK y les pasa a los tests la APK y su manifiesto final. Correr `./gradlew check` con el JDK actual de la computadora y anotar si arranca. Si AGP no acepta `minSdk 15`, parar y reportar el error, sin cambiar versiones. Se verifica con `./gradlew check` y `ApkTest`: `checkBuildsTheApk`, `supportsApi15`, `hasV1Signature`
+- [x] 1.1 Crear el wrapper de Gradle 8.13, los módulos `core` y `app`, y una APK sin pantallas con `minSdk 15` y firma v1, según `design.md`. `check` arma la APK y les pasa a los tests la APK y su manifiesto final. Correr `./gradlew check` con el JDK actual de la computadora y anotar si arranca. Si AGP no acepta `minSdk 15`, parar y reportar el error, sin cambiar versiones. Se verifica con `./gradlew check` y `ApkTest`: `checkBuildsTheApk`, `supportsApi15`, `hasV1Signature`
 - [ ] 1.2 Agregar la pantalla de inicio "Portarretratos" en `ui`, a pantalla completa, como única entrada en la lista de aplicaciones. Se verifica con `./gradlew check` y `ApkTest`: `hasOneLauncherEntry`; lo que se ve queda para la prueba en la tablet
 
 ## 2. Controles
