@@ -3,7 +3,8 @@
 Convierte una Motorola Xoom MZ604 (Android 4.0.4, API 15) en un portarretratos: muestra fotos de 8 a 23 h, duerme de noche y,
 más adelante, controla su carga con un módulo DOMO-18-1G. El cableado y las mediciones están en `docs/guia.md`.
 
-Estado: todavía no hay código. El primer cambio es `base-proyecto`.
+Estado: está la base del proyecto, una app instalable que solo tiene la pantalla de inicio, y sus controles. El próximo cambio
+es `carrusel-fotos`.
 
 ## Lo que nunca debe hacer
 
@@ -33,8 +34,10 @@ Si un cambio necesita algo de esto, parar y preguntar.
 
 - Las decisiones van en `core` y reciben la hora y el nivel de batería como datos, así se prueban sin esperar ni usar la tablet.
 - Máximo 300 líneas por archivo y sin importaciones circulares.
-- `ArchitectureTest` hace cumplir todo esto; se crea en `base-proyecto`. Si falla, mover el código a su lugar. La regla
-  cambia solo si el usuario acepta cambiar el diseño.
+- `ArchitectureTest`, en `core`, hace cumplir todo esto. Si falla, mover el código a su lugar. La regla cambia solo si el
+  usuario acepta cambiar el diseño.
+- `LimitsTest`, en `app`, controla las dependencias y los permisos de Android. La lista de los aceptados está en el test, y
+  sumar uno lo decide el usuario.
 - Sin capas de más: una interfaz solo cuando hay dos implementaciones o un test la necesita.
 
 ## Android 4.0.4
@@ -42,6 +45,13 @@ Si un cambio necesita algo de esto, parar y preguntar.
 - `minSdk 15`, en Java. Sin Kotlin, sin AndroidX.
 - No existen `java.time`, streams, TLS 1.2 ni AES-GCM. Vale también para `core`.
 - La memoria es poca: cada foto se reduce al tamaño de la pantalla al cargarla.
+
+## Para compilar
+
+- Un JDK 17 instalado. Gradle lo encuentra solo aunque arranque con un Java más nuevo: no hace falta `JAVA_HOME`.
+- El SDK de Android con `platforms;android-35`, `build-tools;35.0.0` y `platform-tools`, que trae `adb`. La
+  compilación no descarga lo que falte.
+- `local.properties` en la raíz, con la ruta del SDK en `sdk.dir`. No va en git.
 
 ## Cambios
 
@@ -57,8 +67,8 @@ Lo que hace la app está en `openspec/specs/`. Todo cambio pasa por el flujo de 
 Un arreglo que recupera lo que una spec ya dice usa el carril `fix`. Correr `openspec` con `OPENSPEC_TELEMETRY=0`, y nunca
 `openspec feedback`. El cableado de 220 V queda fuera del flujo: lo valida una persona.
 
-Orden previsto: `base-proyecto`, `carrusel-fotos`, `horario-pantalla`, `registro-bateria`, `control-carga`. El último depende
-de que el DOMO use el protocolo Tuya 3.3 o 3.4.
+Orden previsto: `base-proyecto` (hecho), `carrusel-fotos`, `horario-pantalla`, `registro-bateria`, `control-carga`. El último
+depende de que el DOMO use el protocolo Tuya 3.3 o 3.4.
 
 ## Estilo y controles
 

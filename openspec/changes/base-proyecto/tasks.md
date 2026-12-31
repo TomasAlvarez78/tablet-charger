@@ -15,7 +15,7 @@ En cada tarea, los tests se escriben después del código y van en el mismo comm
 
 ## 3. Documentación
 
-- [ ] 3.1 Actualizar `AGENTS.md`: el estado, qué hace falta para compilar (JDK 17, paquetes del SDK y, si la tarea 1.1 lo mostró necesario, `JAVA_HOME`) y que `LimitsTest` controla dependencias y permisos. Se verifica siguiendo los comandos escritos y con `./gradlew check` (test: none — solo cambia documentación)
+- [x] 3.1 Actualizar `AGENTS.md`: el estado, qué hace falta para compilar (JDK 17, paquetes del SDK y, si la tarea 1.1 lo mostró necesario, `JAVA_HOME`) y que `LimitsTest` controla dependencias y permisos. Se verifica siguiendo los comandos escritos y con `./gradlew check` (test: none — solo cambia documentación)
 
 ## Workflow follow-up
 
