@@ -1,0 +1,34 @@
+{
+  "template": "flow",
+  "title": "Un día típico de la tablet portarretratos",
+  "subtitle": "Fotos de 8 a 23 h, cuatro cargas cortas y descanso de noche.",
+  "tagline": "Porcentajes y horarios estimados: se ajustan midiendo la batería real.",
+  "legend": [
+    { "kind": "ai", "label": "Muestra fotos, sin cargar" },
+    { "kind": "done", "label": "Cargando (45 min)" },
+    { "kind": "control", "label": "Pantalla encendida o apagada" }
+  ],
+  "stages": [
+    {
+      "title": "Mañana y mediodía",
+      "kind": "ai",
+      "steps": [
+        { "num": 1, "title": "8:00 · Despierta", "kind": "control", "description": "La app enciende la pantalla y vuelve a las fotos.", "footnote": "Batería: ~65 %" },
+        { "num": 2, "title": "10:00 · Carga 1", "kind": "done", "description": "El DOMO enciende el cargador hasta las 10:45.", "footnote": "De ~45 a ~76 %" },
+        { "num": 3, "title": "10:45 · Solo fotos", "kind": "ai", "description": "Usa la batería durante 3 horas.", "footnote": "Baja a ~46 %" },
+        { "num": 4, "title": "13:45 · Carga 2", "kind": "done", "description": "El DOMO enciende el cargador hasta las 14:30.", "footnote": "De ~46 a ~77 %" }
+      ]
+    },
+    {
+      "title": "Tarde y noche",
+      "kind": "ai",
+      "steps": [
+        { "num": 5, "title": "14:30 · Solo fotos", "kind": "ai", "description": "Usa la batería durante 3 horas.", "footnote": "Baja a ~47 %" },
+        { "num": 6, "title": "17:30 · Carga 3", "kind": "done", "description": "El DOMO enciende el cargador hasta las 18:15.", "footnote": "De ~47 a ~78 %" },
+        { "num": 7, "title": "21:15 · Carga 4", "kind": "done", "description": "Tras 3 horas de fotos, carga hasta las 22:00.", "footnote": "De ~48 a ~79 %" },
+        { "num": 8, "title": "23:00 · Duerme", "kind": "control", "description": "La app apaga la pantalla hasta las 8:00. Cargador apagado.", "footnote": "Batería: ~69 %" }
+      ]
+    }
+  ],
+  "footer": "Generado con svg-flow-studio"
+}

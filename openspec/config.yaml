@@ -1,0 +1,26 @@
+schema: spec-driven
+
+context: |
+  Language: Spanish
+  All artifacts must be written in Spanish.
+  Keep OpenSpec structural headings and SHALL/MUST keywords in English.
+
+  App de portarretratos para una Motorola Xoom con Android 4.0.4 (API 15), en Java puro. AGENTS.md dice lo que nunca debe
+  hacer, dónde va cada cosa y los límites de esa versión de Android. Un cambio que necesite romper algo de eso para y pregunta.
+
+  Escribir en español simple y breve.
+  Correr openspec con OPENSPEC_TELEMETRY=0, y nunca usar openspec feedback.
+skillsScope: project
+
+rules:
+  specs:
+    - Escribir lo que la persona ve o puede comprobar, no clases ni archivos.
+    - Un requisito por comportamiento.
+    - Cada escenario usa WHEN y THEN, y se puede comprobar.
+    - 'Después de los escenarios de cada requisito, una línea "Tested by:" con el archivo y el título del test; "Tested by: device" si solo se comprueba en la tablet.'
+  proposal:
+    - Decir qué queda afuera.
+    - 'Decir si toca algo de "Lo que nunca debe hacer" de AGENTS.md. Si lo toca, primero decide el usuario.'
+  tasks:
+    - Una tarea es un commit. Si cambia código, sus tests se escriben después del código y van en el mismo commit.
+    - Las últimas tareas actualizan la documentación que haga falta.

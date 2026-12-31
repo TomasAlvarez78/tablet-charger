@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "name": "xoom",
+  "ticket": false,
+  "sdd": "openspec",
+  "tests": "after",
+  "unit": "task",
+  "auditor": "agy",
+  "checks": ["./gradlew check --console=plain"],
+  "maxRetries": 2,
+  "isolation": "worktree",
+  "language": "es",
+  "targets": ["claude"],
+  "phases": [
+    { "id": "propose", "name": "Proposal", "type": "agent", "agent": "xoom-planner", "mode": "propose",
+      "files": ["openspec/changes/{changeId}/proposal.md", "openspec/changes/{changeId}/tasks.md"] },
+    { "id": "audit-proposal", "name": "Proposal audit", "type": "agent", "agent": "{auditor}", "evidence": ["agy-proposal"],
+      "onFail": "return" },
+    { "id": "approve-proposal", "name": "Approve the proposal", "type": "gate", "summaryOf": ["propose", "audit-proposal"] },
+    { "id": "each-task", "name": "Each task", "type": "per-task", "phases": [
+      { "id": "code", "name": "Code", "type": "agent", "agent": "xoom-dev", "role": "code" },
+      { "id": "test", "name": "Tests", "type": "agent", "agent": "xoom-tester", "role": "test", "onFail": "return" },
+      { "id": "checks", "name": "Checks", "type": "check", "onFail": "return" },
+      { "id": "audit", "name": "Task audit", "type": "agent", "agent": "{auditor}", "evidence": ["{auditor}"],
+        "onFail": "return" }
+    ] },
+    { "id": "device", "name": "Check on the tablet", "type": "agent", "agent": "xoom-device-checker" },
+    { "id": "approve-merge", "name": "Approve merging", "type": "gate", "freezesCode": true, "summaryOf": ["each-task", "device"] }
+  ],
+  "lanes": {
+    "fix": { "phases": ["each-task", "device", "approve-merge"], "description": "Brings back what a spec already says" },
+    "change": { "description": "Anything that changes what a spec says" }
+  },
+  "returns": {
+    "audit-proposal": "propose", "approve-proposal": "propose",
+    "test": "code", "checks": "code", "audit": "code", "device": "each-task", "approve-merge": "each-task"
+  },
+  "evidenceScopes": {
+    "default": ["core/**", "app/**", "gradle/**", "gradlew", "*.gradle", "gradle.properties", "tools/**", "README.md", "AGENTS.md"],
+    "agents": {
+      "xoom-planner": ["openspec/changes/{changeId}/proposal.md", "openspec/changes/{changeId}/design.md",
+        "openspec/changes/{changeId}/specs/**"],
+      "agy-proposal": ["openspec/changes/{changeId}/proposal.md", "openspec/changes/{changeId}/design.md",
+        "openspec/changes/{changeId}/specs/**"],
+      "xoom-dev": ["core/src/main/**", "app/src/main/**", "gradle/**", "gradlew", "*.gradle", "core/*.gradle", "app/*.gradle",
+        "gradle.properties", "tools/**", "README.md", "AGENTS.md"],
+      "xoom-tester": ["core/src/test/**", "app/src/test/**"]
+    }
+  },
+  "freeze": { "allowed": ["openspec/**"] },
+  "close": {
+    "agent": "xoom-planner", "mode": "archive", "exceptLanes": ["fix"], "evidence": ["xoom-planner"],
+    "check": { "exists": ["openspec/changes/archive/*-{changeId}"], "absent": ["openspec/changes/{changeId}"] }
+  }
+}
