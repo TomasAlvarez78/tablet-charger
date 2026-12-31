@@ -15,7 +15,7 @@ Antes de empezar: el usuario aprobó la propuesta. En cada tarea, los tests se e
 
 ## 3. Documentación
 
-- [ ] 3.1 Actualizar el estado y el orden previsto en `AGENTS.md`, con el aviso de que la pantalla no se apaga sola hasta `horario-pantalla`, y la carpeta de fotos en `docs/guia.md`. Se verifica leyéndolos contra la spec y con `./gradlew check` (test: none — solo cambia documentación)
+- [x] 3.1 Actualizar el estado y el orden previsto en `AGENTS.md`, con el aviso de que la pantalla no se apaga sola hasta `horario-pantalla`, y la carpeta de fotos en `docs/guia.md`. Se verifica leyéndolos contra la spec y con `./gradlew check` (test: none — solo cambia documentación)
 
 ## Workflow follow-up
 

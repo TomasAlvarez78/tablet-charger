@@ -74,5 +74,5 @@ Debe quedar entre 40 y 85 %, sin bajar de un día al otro.
 
 ### Fotos
 
-- Carpeta donde están:
-- Cantidad aproximada:
+- Carpeta donde están: `DCIM/MarcoFotos`, en el almacenamiento de la tablet. Las subcarpetas no se leen.
+- Cantidad aproximada: 10, vistas el 31/12/2026. Se pueden sumar o sacar sin reiniciar la app.
