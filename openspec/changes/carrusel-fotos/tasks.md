@@ -6,7 +6,7 @@ Antes de empezar: el usuario aprobó la propuesta. En cada tarea, los tests se e
 
 - [x] 1.1 Agregar `PhotoOrder` en `core`: elige al azar entre las fotos que faltan ver, con el azar como dato, y anota la que se vio. Se verifica con `./gradlew check` y `PhotoOrderTest`: `showsEveryPhotoOncePerRound`, `chanceChangesTheOrder`, `newRoundDoesNotStartWithTheLastPhoto`, `repeatsTheOnlyPhoto`, `keepsAPhotoThatWasNotShownInTheRound`, `addsANewPhotoToTheRound`, `leavesOutARemovedPhoto`
 - [x] 1.2 Agregar `PhotoFit` en `core`: reducción al leer, giro y escala de una foto para una pantalla. Se verifica con `./gradlew check` y `PhotoFitTest`: `fitsTheWholePhoto`, `turnsAsTheCameraRecorded`, `leavesOtherPhotosAsTheyAre`, `reducesALargePhoto`, `keepsASmallPhotoSize`
-- [ ] 1.3 Agregar `Carousel` en `core`: da la próxima foto que se puede cargar, o ninguna. Se verifica con `./gradlew check` y `CarouselTest`: `skipsWhatDoesNotLoad`, `givesNothingWhenNoPhotoLoads`, `showsAPhotoWhenThereIsOneAgain`
+- [x] 1.3 Agregar `Carousel` en `core`: da la próxima foto que se puede cargar, o ninguna. Se verifica con `./gradlew check` y `CarouselTest`: `skipsWhatDoesNotLoad`, `givesNothingWhenNoPhotoLoads`, `showsAPhotoWhenThereIsOneAgain`
 
 ## 2. Carrusel en la app
 
