@@ -10,7 +10,7 @@ Antes de empezar: el usuario aprobó la propuesta. En cada tarea, los tests se e
 
 ## 2. Carrusel en la app
 
-- [ ] 2.1 Agregar `PhotoFolder` en `photos`: lista los archivos de la carpeta y carga uno reducido y derecho, según `design.md`. Se verifica con `./gradlew check` y `PhotoFolderTest`: `listsOnlyTheFilesOfTheFolder`, `givesNoFilesWithoutAReadableFolder`; la carga de imágenes queda para la prueba en la tablet
+- [x] 2.1 Agregar `PhotoFolder` en `photos`: lista los archivos de la carpeta y carga uno reducido y derecho, según `design.md`. Se verifica con `./gradlew check` y `PhotoFolderTest`: `listsOnlyTheFilesOfTheFolder`, `givesNoFilesWithoutAReadableFolder`; la carga de imágenes queda para la prueba en la tablet
 - [ ] 2.2 Pasar `MainActivity` a la raíz y agregar `PhotoScreen` en `ui`: carrusel cada 30 segundos, mensaje sin fotos, pantalla encendida, y salir, volver y girar sin perder la ronda. Se verifica con `./gradlew check`, `ApkTest`: `hasOneLauncherEntry`, `launcherEntryOpensAnExistingScreen`, y `LimitsTest`: `asksForNoPermissions`; lo que se ve queda para la prueba en la tablet
 
 ## 3. Documentación
