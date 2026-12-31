@@ -57,6 +57,15 @@ androidComponents {
     }
 }
 
+// As inputs, the tests run again when the dependencies of any module change.
+tasks.withType(Test).configureEach {
+    ['core', 'app'].each { module ->
+        def list = project(":$module").tasks.named('listDependencies').get().outputs.files
+        inputs.files(list).withPropertyName("${module}.dependencies").withPathSensitivity(PathSensitivity.NONE)
+        systemProperty "xoom.${module}.dependencies", list.singleFile.path
+    }
+}
+
 dependencies {
     implementation project(':core')
     testImplementation 'junit:junit:4.13.2'

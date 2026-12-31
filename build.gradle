@@ -1,0 +1,43 @@
+import org.gradle.api.artifacts.component.ProjectComponentIdentifier
+import org.gradle.api.artifacts.result.UnresolvedDependencyResult
+
+// The dependencies each module really uses, for LimitsTest: one "<module> <main|test> <dependency>" per line.
+// The project's own modules are left out: they aren't external, and each one has its own list.
+subprojects {
+    def dependencyLines = provider {
+        def lines = new TreeSet<String>()
+        // Left out: where AGP keeps its tools and the Android platform. Any other configuration counts, also new ones.
+        def used = configurations.findAll {
+            it.canBeResolved && !it.name.startsWith('_internal-') && !(it.name in ['androidApis', 'androidJdkImage'])
+        }
+        used.each { configuration ->
+            def scope = configuration.name =~ /^test|Test/ ? 'test' : 'main'
+            def result = configuration.incoming.resolutionResult
+            result.allDependencies { dependency ->
+                // Gradle reports it as one more result, so it would be missing from the list without an error.
+                if (dependency instanceof UnresolvedDependencyResult) {
+                    throw dependency.failure
+                }
+            }
+            result.allComponents { component ->
+                if (!(component.id instanceof ProjectComponentIdentifier)) {
+                    lines.add("$name $scope $component.id.displayName".toString())
+                }
+            }
+            // Loose files are not part of the resolution result.
+            configuration.allDependencies.withType(FileCollectionDependency).each { dependency ->
+                dependency.files.each { lines.add("$name $scope ${rootProject.relativePath(it)}".toString()) }
+            }
+        }
+        lines.toList()
+    }
+
+    tasks.register('listDependencies') {
+        def list = layout.buildDirectory.file('dependencies.txt')
+        inputs.property('lines', dependencyLines)
+        outputs.file(list)
+        doLast {
+            list.get().asFile.text = inputs.properties.lines.collect { "$it\n" }.join()
+        }
+    }
+}
