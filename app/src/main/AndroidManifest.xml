@@ -5,8 +5,10 @@
         android:label="Portarretratos"
         android:theme="@android:style/Theme.Black.NoTitleBar.Fullscreen">
 
+        <!-- Android would create the activity again on these changes, and the round would be lost. uiMode is the dock. -->
         <activity
-            android:name=".ui.MainActivity"
+            android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|keyboard|keyboardHidden|navigation|uiMode"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
