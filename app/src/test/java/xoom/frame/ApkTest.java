@@ -10,7 +10,9 @@ import java.io.IOException;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Collections;
+import java.util.List;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 import javax.xml.parsers.DocumentBuilderFactory;
@@ -66,6 +68,60 @@ public class ApkTest {
             }
             assertTrue("No signature file in META-INF has its signature block", signed);
         }
+    }
+
+    @Test
+    public void hasOneLauncherEntry() throws Exception {
+        assertEquals(Collections.singletonList("Portarretratos"), launcherNames(manifest()));
+    }
+
+    /** The names in the app list, one for each entry that the manifest puts there. */
+    private static List<String> launcherNames(Document manifest) {
+        List<String> names = new ArrayList<>();
+        NodeList filters = manifest.getElementsByTagName("intent-filter");
+        for (int i = 0; i < filters.getLength(); i++) {
+            Element filter = (Element) filters.item(i);
+            Element screen = (Element) filter.getParentNode();
+            boolean isScreen = screen.getTagName().equals("activity") || screen.getTagName().equals("activity-alias");
+            if (isScreen
+                    && !screen.getAttributeNS(ANDROID, "enabled").equals("false")
+                    && hasChild(filter, "action", "android.intent.action.MAIN")
+                    && hasChild(filter, "category", "android.intent.category.LAUNCHER")) {
+                names.add(label(manifest, filter, screen));
+            }
+        }
+        return names;
+    }
+
+    /** Android takes the first label it finds: filter, screen, the alias's target, application. */
+    private static String label(Document manifest, Element filter, Element screen) {
+        List<Element> owners = new ArrayList<>();
+        owners.add(filter);
+        owners.add(screen);
+        NodeList activities = manifest.getElementsByTagName("activity");
+        for (int i = 0; i < activities.getLength(); i++) {
+            Element activity = (Element) activities.item(i);
+            if (activity.getAttributeNS(ANDROID, "name").equals(screen.getAttributeNS(ANDROID, "targetActivity"))) {
+                owners.add(activity);
+            }
+        }
+        owners.add((Element) screen.getParentNode());
+        for (Element owner : owners) {
+            if (owner.hasAttributeNS(ANDROID, "label")) {
+                return owner.getAttributeNS(ANDROID, "label");
+            }
+        }
+        return "";
+    }
+
+    private static boolean hasChild(Element parent, String tag, String name) {
+        NodeList children = parent.getElementsByTagName(tag);
+        for (int i = 0; i < children.getLength(); i++) {
+            if (((Element) children.item(i)).getAttributeNS(ANDROID, "name").equals(name)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static ZipFile openApk() throws IOException {
