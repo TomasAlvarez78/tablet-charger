@@ -58,4 +58,9 @@ La app SHALL ocupar toda la pantalla que Android 4.0.4 le permite a una app, en 
 - **WHEN** en la Xoom se sale de la app con el botón de inicio, se vuelve a abrir y se espera 5 segundos
 - **THEN** no se ve ningún título ni barra de la app, y la barra de abajo está oculta o atenuada
 
+#### Scenario: Apagar y encender la pantalla
+- **WHEN** en la Xoom, con la app adelante, se apaga la pantalla con el botón, se espera 10 segundos, se la enciende y se esperan 5
+  segundos, tres veces seguidas
+- **THEN** cada vez se ve la app sin la pantalla de bloqueo, y la barra de abajo está oculta o atenuada y sigue así a los 30 segundos
+
 Tested by: device
