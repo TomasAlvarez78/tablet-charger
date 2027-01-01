@@ -45,7 +45,8 @@ El módulo es IP20: solo interior, lejos de humedad, cortinas y papel.
 
 ![Día típico](dia-tipico.png)
 
-Cargas iniciales en Smart Life: 10:00-10:45, 13:45-14:30, 17:30-18:15 y 21:15-22:00. Son estimaciones.
+Cargas iniciales en Smart Life: 10:00-10:45, 13:45-14:30, 17:30-18:15 y 21:15-22:00. Son estimaciones: se ajustan con lo que
+muestra la sección [Batería](#batería) de la configuración.
 
 Después de abrirla una vez, la app sigue el horario sola, con la hora de la tablet. Si nadie eligió otras horas, empieza a las 8:00 y
 termina a las 23:00:
@@ -54,6 +55,8 @@ termina a las 23:00:
 - **A la hora de fin** deja de mantener la pantalla encendida, y la tablet la apaga a los 5 minutos, su tiempo de apagado automático.
 - **Fuera de ese horario**, si alguien la enciende, se ven las fotos y se vuelve a apagar sola.
 - **Si la tablet se reinicia**, sigue el horario sin que nadie abra la app.
+- **Al conectar el cargador** con la pantalla apagada, Android 4.0.4 la prende solo, según su código. No lo hace la app, que fuera del
+  horario tampoco la mantiene encendida: se apaga sola.
 
 El bloqueo de la tablet tiene que ser el de deslizar. Con PIN o patrón, a la hora de inicio aparece el bloqueo en lugar de las fotos.
 
@@ -95,6 +98,41 @@ a los 5 minutos sin uso.
 siguen como estaban.
 
 Cerrarla desde las aplicaciones recientes no la frena: si está activada, a la hora de inicio se vuelve a abrir.
+
+### Batería
+
+Está debajo de las horas y se desliza. Muestra tres promedios y las últimas 20 anotaciones, la más nueva arriba, como estaban al abrir la
+configuración.
+
+**Qué anota la app:** fecha y hora, porcentaje, si está el cargador, temperatura y voltaje. El USB de una computadora no cuenta como
+cargador. Anota en estos momentos:
+
+- A la vista, con las fotos o la configuración: en los minutos 0, 15, 30 y 45 de cada hora.
+- Al aparecer, al dejar de verse y al activar el portarretratos.
+- Al conectar o cortar el cargador, aunque la app esté cerrada. Si la tablet duerme, puede quedar anotado más tarde.
+
+No despierta la tablet para anotar, y desactivada no anota nada. Las anotaciones quedan solo en la tablet. Las de más de 30 días se borran
+solas, y todas se pierden al desinstalar la app.
+
+**Cómo leer los promedios:**
+
+| Promedio | Qué mide |
+|---|---|
+| En uso | Cuánto cambia por hora con la app a la vista, sin cargador |
+| Al cargar, en uso | Cuánto cambia por hora con la app a la vista y el cargador conectado |
+| Dormida o fuera de la app | Cuánto cambia por hora con la app fuera de la vista, sin cargador |
+
+- Salen de todo lo guardado, hasta 30 días. Cada uno necesita 2 horas de datos. Hasta entonces dice "todavía no hay datos suficientes".
+- Los tramos de menos de 30 minutos no cuentan.
+- Tampoco cuenta el tiempo con la batería en 100 %: una noche que empieza en 100 % no suma nada a "Dormida o fuera de la app".
+
+**Para ajustar los horarios de Smart Life:** lo que se carga en un día tiene que compensar lo que baja en uso y de noche. Por ejemplo, si
+en uso baja 6 % por hora y al cargar sube 12 %, cada 2 horas de fotos sin cargador piden 1 hora de carga. Si dormida baja 1 %, una noche de
+9 horas pide 45 minutos más.
+
+1. Con los tres promedios a la vista, hacer esa cuenta y alargar o acortar las cargas.
+2. Los días siguientes, mirar el porcentaje siempre a la misma hora. Si es cada día más bajo, falta carga. Si llega a 100 %, sobra.
+3. Si "Al cargar, en uso" dice que baja, el cargador no alcanza para mostrar fotos: alargar las cargas no lo arregla.
 
 ## Mediciones
 

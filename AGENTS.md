@@ -4,8 +4,8 @@ Convierte una Motorola Xoom MZ604 (Android 4.0.4, API 15) en un portarretratos: 
 noche y, más adelante, controla su carga con un módulo DOMO-18-1G. El cableado y las mediciones están en `docs/guia.md`.
 
 Estado: la app muestra el carrusel de fotos y sigue el horario: enciende la pantalla a la hora de inicio y desde la de fin deja que
-la tablet la apague sola. Las horas, la carpeta y si está activada se eligen en su configuración. El próximo cambio es
-`registro-bateria`.
+la tablet la apague sola. Las horas, la carpeta y si está activada se eligen en su configuración. También anota la batería
+y muestra ahí cuánto cambia por hora. El próximo cambio es `control-carga`.
 
 ## Lo que nunca debe hacer
 
@@ -69,7 +69,7 @@ Un arreglo que recupera lo que una spec ya dice usa el carril `fix`. Correr `ope
 `openspec feedback`. El cableado de 220 V queda fuera del flujo: lo valida una persona.
 
 Orden previsto: `base-proyecto` (hecho), `carrusel-fotos` (hecho), `horario-pantalla` (hecho), `configuracion`
-(hecho), `registro-bateria`, `control-carga`. El último depende de que el DOMO use el protocolo Tuya 3.3 o 3.4.
+(hecho), `registro-bateria` (hecho), `control-carga`. El último depende de que el DOMO use el protocolo Tuya 3.3 o 3.4.
 
 ## Estilo y controles
 
