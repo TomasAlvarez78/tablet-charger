@@ -3,6 +3,8 @@
 
     <!-- To turn on the screen when photo time starts. -->
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- To hear the end of a restart, as Android forgets the alarms. -->
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
 
     <application
         android:label="Portarretratos"
@@ -25,6 +27,7 @@
             android:name=".StartReceiver"
             android:exported="false">
             <intent-filter>
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.TIME_SET" />
                 <action android:name="android.intent.action.TIMEZONE_CHANGED" />
             </intent-filter>

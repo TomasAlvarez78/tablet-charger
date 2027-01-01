@@ -6,7 +6,7 @@ import android.content.Intent;
 import java.util.Calendar;
 import xoom.frame.power.ScreenPower;
 
-/** Hears the alarm that starts photo time, and the changes of clock or time zone. */
+/** Hears the alarm that starts photo time, the end of a restart, and the changes of clock or time zone. */
 public class StartReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {

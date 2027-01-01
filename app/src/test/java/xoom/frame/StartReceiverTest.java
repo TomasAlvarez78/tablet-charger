@@ -19,6 +19,13 @@ public class StartReceiverTest {
         assertHears("android.intent.action.TIMEZONE_CHANGED");
     }
 
+    @Test
+    public void hearsTheEndOfARestart() throws Exception {
+        assertHears("android.intent.action.BOOT_COMPLETED");
+        // Without it, Android doesn't send the notice to the app, and nothing fails.
+        assertAsksFor("android.permission.RECEIVE_BOOT_COMPLETED");
+    }
+
     private static void assertHears(String notice) throws Exception {
         List<String> receivers = receiversOf(BuiltApk.manifest(), notice);
         assertFalse("No enabled receiver hears " + notice, receivers.isEmpty());
@@ -28,6 +35,16 @@ public class StartReceiverTest {
             Class<?> type = Class.forName(receiver, false, StartReceiverTest.class.getClassLoader());
             assertTrue(receiver + " is not a receiver", BroadcastReceiver.class.isAssignableFrom(type));
         }
+    }
+
+    /** Only uses-permission counts: Android 4.0.4 ignores uses-permission-sdk-23. */
+    private static void assertAsksFor(String permission) throws Exception {
+        List<String> asked = new ArrayList<>();
+        NodeList elements = BuiltApk.manifest().getElementsByTagName("uses-permission");
+        for (int i = 0; i < elements.getLength(); i++) {
+            asked.add(((Element) elements.item(i)).getAttributeNS(BuiltApk.ANDROID, "name"));
+        }
+        assertTrue(permission + " is not in " + asked, asked.contains(permission));
     }
 
     /** The classes of the enabled receivers that hear the notice. */

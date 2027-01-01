@@ -33,7 +33,7 @@ public class LimitsTest {
             "core test " + JUNIT, "core test " + HAMCREST, "app test " + JUNIT, "app test " + HAMCREST);
 
     private static final List<String> ACCEPTED_PERMISSIONS =
-            Collections.singletonList("android.permission.WAKE_LOCK");
+            Arrays.asList("android.permission.WAKE_LOCK", "android.permission.RECEIVE_BOOT_COMPLETED");
 
     @Test
     public void hasOnlyAcceptedDependencies() throws IOException {
