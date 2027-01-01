@@ -4,6 +4,8 @@ import java.util.Calendar;
 
 /** The hours of the day when photos are shown, in the time zone of each time it receives. */
 public class PhotoHours {
+    private static final int MINUTES_PER_DAY = 24 * 60;
+
     private final int startMinute;
     private final int endMinute;
 
@@ -11,6 +13,11 @@ public class PhotoHours {
     public PhotoHours(int startMinute, int endMinute) {
         this.startMinute = startMinute;
         this.endMinute = endMinute;
+    }
+
+    /** Tells whether these minutes of the day can be chosen: both in the same day, and the end after the start. */
+    public static boolean areValid(int startMinute, int endMinute) {
+        return startMinute >= 0 && startMinute < endMinute && endMinute < MINUTES_PER_DAY;
     }
 
     public boolean isPhotoTime(Calendar now) {

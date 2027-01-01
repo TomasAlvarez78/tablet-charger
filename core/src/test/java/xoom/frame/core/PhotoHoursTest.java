@@ -96,6 +96,25 @@ public class PhotoHoursTest {
         assertNextStart(BUENOS_AIRES, "2027-01-01 00:00:00.000", "2027-01-01 08:00:00.000");
     }
 
+    @Test
+    public void acceptsOnlyAnEndAfterTheStart() {
+        assertValid(true, 8 * 60, 23 * 60);
+        assertValid(true, 0, 23 * 60 + 59);
+        assertValid(true, 8 * 60, 8 * 60 + 1);
+
+        assertValid(false, 8 * 60, 8 * 60);
+        assertValid(false, 23 * 60, 8 * 60);
+
+        // Outside the day: before 0:00, and from 24:00.
+        assertValid(false, -1, 23 * 60);
+        assertValid(false, 8 * 60, 24 * 60);
+        assertValid(false, 24 * 60, 25 * 60);
+    }
+
+    private static void assertValid(boolean expected, int startMinute, int endMinute) {
+        assertEquals(startMinute + " to " + endMinute, expected, PhotoHours.areValid(startMinute, endMinute));
+    }
+
     private void assertEdges(String zone, String day) {
         assertPhotoTime(false, at(zone, day + " 07:59:59.000"));
         assertPhotoTime(false, at(zone, day + " 07:59:59.999"));
