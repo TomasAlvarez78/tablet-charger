@@ -32,7 +32,7 @@ La app MUST NOT borrar, mover ni modificar los archivos de la carpeta de fotos.
 - **WHEN** en la Xoom se comparan la cantidad de archivos, sus tamaños y sus fechas antes de abrir la app y después de una ronda
 - **THEN** son los mismos
 
-Tested by: `app/src/test/java/xoom/frame/LimitsTest.java` › `asksForNoPermissions`
+Tested by: `app/src/test/java/xoom/frame/LimitsTest.java` › `asksOnlyForAcceptedPermissions`
 
 Tested by: device (La carpeta queda igual)
 
@@ -193,14 +193,16 @@ Tested by: `core/src/test/java/xoom/frame/core/PhotoFitTest.java` › `reducesAL
 Tested by: device (Dos rondas en la tablet)
 
 ### Requirement: Pantalla encendida
-La app SHALL mantener la pantalla encendida mientras está a la vista, sin impedir que se apague con el botón.
+La app SHALL mantener la pantalla encendida mientras está a la vista entre las 8:00 y las 23:00, sin impedir que se apague con el
+botón.
 
 #### Scenario: Sin tocar la tablet
-- **WHEN** la app está a la vista en la Xoom y pasa, sin tocarla, más tiempo que el del apagado automático de la tablet
+- **WHEN** en la Xoom la app está a la vista en hora de fotos y pasa, sin tocarla, más tiempo que el del apagado automático de la
+  tablet
 - **THEN** la pantalla sigue encendida con el carrusel, y `dumpsys power` o `dumpsys window` muestra que es la app quien la mantiene
 
 #### Scenario: Apagarla a mano
-- **WHEN** con la app a la vista se aprieta el botón de encendido y se espera un minuto
+- **WHEN** en hora de fotos, con la app a la vista, se aprieta el botón de encendido y se espera un minuto
 - **THEN** la pantalla se apaga y sigue apagada
 
 Tested by: device
