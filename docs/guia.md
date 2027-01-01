@@ -36,7 +36,18 @@ El módulo es IP20: solo interior, lejos de humedad, cortinas y papel.
 
 Cargas iniciales en Smart Life: 10:00-10:45, 13:45-14:30, 17:30-18:15 y 21:15-22:00. Son estimaciones.
 
-Hasta tener la app, la pantalla se apaga a las 23 h y se enciende a las 8 h con el botón.
+Después de abrirla una vez, la app sigue el horario sola, con la hora de la tablet:
+
+- **A las 8 h** enciende la pantalla y muestra las fotos, aunque alguien haya salido de la app.
+- **A las 23 h** deja de mantener la pantalla encendida, y la tablet la apaga a los 5 minutos, su tiempo de apagado automático.
+- **De noche**, si alguien la enciende, se ven las fotos y se vuelve a apagar sola.
+- **Si la tablet se reinicia**, sigue el horario sin que nadie abra la app.
+
+El bloqueo de la tablet tiene que ser el de deslizar. Con PIN o patrón, a las 8 h aparece el bloqueo en lugar de las fotos.
+
+**Para frenar la app, por ahora:** en los ajustes de Android, Aplicaciones, Portarretratos, tocar "Forzar detención". La app no vuelve
+sola, ni siquiera después de reiniciar la tablet, hasta que alguien la abra. Cerrarla desde las aplicaciones recientes no alcanza: a
+las 8 h se vuelve a abrir.
 
 ## Mediciones
 

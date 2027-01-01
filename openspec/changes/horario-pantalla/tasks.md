@@ -15,7 +15,7 @@ y van en el mismo commit.
 
 ## 3. Documentación
 
-- [ ] 3.1 Actualizar la documentación: en `AGENTS.md`, el estado sin el aviso de que la pantalla no se apaga sola, el orden previsto con `horario-pantalla` hecho y `configuracion` enseguida después, y cómo compilar con horas de prueba; en `docs/guia.md`, el horario automático en lugar de la frase del botón, y "Forzar detención" para frenar la app. Se verifica leyéndolos contra la spec y con `./gradlew check` (test: none — solo cambia documentación)
+- [x] 3.1 Actualizar la documentación: en `AGENTS.md`, el estado sin el aviso de que la pantalla no se apaga sola, el orden previsto con `horario-pantalla` hecho y `configuracion` enseguida después, y cómo compilar con horas de prueba; en `docs/guia.md`, el horario automático en lugar de la frase del botón, y "Forzar detención" para frenar la app. Se verifica leyéndolos contra la spec y con `./gradlew check` (test: none — solo cambia documentación)
 
 ## Workflow follow-up
 
