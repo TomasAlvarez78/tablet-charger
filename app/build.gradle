@@ -4,6 +4,14 @@ plugins {
     id 'com.android.application' version '8.13.0'
 }
 
+// Minutes of the day. Only a test build changes them: -Pxoom.start=640 -Pxoom.end=648
+def startMinute = providers.gradleProperty('xoom.start').getOrElse('480')
+def endMinute = providers.gradleProperty('xoom.end').getOrElse('1380')
+if (![startMinute, endMinute].every { it ==~ /\d{1,4}/ } || startMinute.toInteger() >= endMinute.toInteger()
+        || endMinute.toInteger() >= 24 * 60) {
+    throw new GradleException("xoom.start ($startMinute) and xoom.end ($endMinute) must be minutes of the day, in order")
+}
+
 android {
     namespace = 'xoom.frame'
     compileSdk = 35
@@ -15,6 +23,13 @@ android {
         targetSdk = 15
         versionCode = 1
         versionName = '1.0'
+        // Without leading zeros, which Java would read as octal.
+        buildConfigField 'int', 'START_MINUTE', "${startMinute.toInteger()}"
+        buildConfigField 'int', 'END_MINUTE', "${endMinute.toInteger()}"
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     compileOptions {
