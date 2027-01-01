@@ -11,7 +11,7 @@ mismo commit. Los tests que se nombran están en la spec.
 ## 2. La app sigue los valores guardados
 
 - [x] 2.1 Hacer que el horario use los valores guardados: `SettingsStore` en `ui`, `FrameSchedule` con un `FrameSettings`, cancelar la alarma en `ScreenPower`, y `StartReceiver` y `MainActivity` con esos valores; quitar las horas de prueba y `BuildConfig` de `app/build.gradle`. Se verifica con `./gradlew check` y `FrameScheduleTest`: `usesTheInitialHours`, que reemplaza a `usesTheRealHours`, `usesTheChosenHours`, `doesNothingWhenDisabled`
-- [ ] 2.2 Pasar el carrusel de `MainActivity` a `CarouselRunner`, con la carpeta guardada y el mensaje que la nombra. Nada más cambia en lo que se ve. Se verifica con `./gradlew check` y `CarouselRunnerTest`: `namesTheChosenFolder`
+- [x] 2.2 Pasar el carrusel de `MainActivity` a `CarouselRunner`, con la carpeta guardada y el mensaje que la nombra. Nada más cambia en lo que se ve. Se verifica con `./gradlew check` y `CarouselRunnerTest`: `namesTheChosenFolder`
 
 ## 3. Configuración en la pantalla
 
