@@ -6,7 +6,7 @@ mismo commit. Los tests que se nombran están en la spec.
 ## 1. Datos y reglas
 
 - [x] 1.1 Agregar en `core` los valores de la configuración: qué horas valen en `PhotoHours`, y `FrameSettings` con los iniciales, la lectura de un `Map` guardado y las copias con un valor cambiado. Se verifica con `./gradlew check`, `PhotoHoursTest`: `acceptsOnlyAnEndAfterTheStart`, y `FrameSettingsTest`: `startsWithTheInitialValues`, `readsWhatWasSaved`, `replacesDamagedValues`, `changesOnlyTheSwitch`, `keepsTheLastValidHours`
-- [ ] 1.2 Buscar las carpetas con fotos: `FolderCount` en `core` y `FolderFinder` en `photos`, que se puede abandonar entre una carpeta y otra. Se verifica con `./gradlew check`, `FolderCountTest`: `saysHowManyPhotos`, y `FolderFinderTest`: `findsFoldersWithPhotosUpToThreeLevels`, `countsOnlyLoosePhotos`, `alwaysListsTheChosenFolder`, `changesNothing`
+- [x] 1.2 Buscar las carpetas con fotos: `FolderCount` en `core` y `FolderFinder` en `photos`, que se puede abandonar entre una carpeta y otra. Se verifica con `./gradlew check`, `FolderCountTest`: `saysHowManyPhotos`, y `FolderFinderTest`: `findsFoldersWithPhotosUpToThreeLevels`, `countsOnlyLoosePhotos`, `alwaysListsTheChosenFolder`, `changesNothing`
 
 ## 2. La app sigue los valores guardados
 
