@@ -1,10 +1,11 @@
 # Trabajar en tablet-charger
 
-Convierte una Motorola Xoom MZ604 (Android 4.0.4, API 15) en un portarretratos: muestra fotos de 8 a 23 h, duerme de noche y,
-más adelante, controla su carga con un módulo DOMO-18-1G. El cableado y las mediciones están en `docs/guia.md`.
+Convierte una Motorola Xoom MZ604 (Android 4.0.4, API 15) en un portarretratos: muestra fotos en el horario elegido, duerme de
+noche y, más adelante, controla su carga con un módulo DOMO-18-1G. El cableado y las mediciones están en `docs/guia.md`.
 
-Estado: la app muestra el carrusel de fotos y sigue el horario: enciende la pantalla a las 8 h y desde las 23 h deja que la
-tablet la apague sola. El próximo cambio es `configuracion`.
+Estado: la app muestra el carrusel de fotos y sigue el horario: enciende la pantalla a la hora de inicio y desde la de fin deja que
+la tablet la apague sola. Las horas, la carpeta y si está activada se eligen en su configuración. El próximo cambio es
+`registro-bateria`.
 
 ## Lo que nunca debe hacer
 
@@ -52,8 +53,6 @@ Si un cambio necesita algo de esto, parar y preguntar.
 - El SDK de Android con `platforms;android-35`, `build-tools;35.0.0` y `platform-tools`, que trae `adb`. La
   compilación no descarga lo que falte.
 - `local.properties` en la raíz, con la ruta del SDK en `sdk.dir`. No va en git.
-- Con horas de prueba, en minutos del día: `./gradlew assembleDebug -Pxoom.start=640 -Pxoom.end=648` va de 10:40 a 10:48. Es solo
-  para probar: con esas horas `check` falla. Al terminar, instalar la versión normal y abrirla.
 
 ## Cambios
 
@@ -69,8 +68,8 @@ Lo que hace la app está en `openspec/specs/`. Todo cambio pasa por el flujo de 
 Un arreglo que recupera lo que una spec ya dice usa el carril `fix`. Correr `openspec` con `OPENSPEC_TELEMETRY=0`, y nunca
 `openspec feedback`. El cableado de 220 V queda fuera del flujo: lo valida una persona.
 
-Orden previsto: `base-proyecto` (hecho), `carrusel-fotos` (hecho), `horario-pantalla` (hecho), `configuracion`,
-`registro-bateria`, `control-carga`. El último depende de que el DOMO use el protocolo Tuya 3.3 o 3.4.
+Orden previsto: `base-proyecto` (hecho), `carrusel-fotos` (hecho), `horario-pantalla` (hecho), `configuracion`
+(hecho), `registro-bateria`, `control-carga`. El último depende de que el DOMO use el protocolo Tuya 3.3 o 3.4.
 
 ## Estilo y controles
 

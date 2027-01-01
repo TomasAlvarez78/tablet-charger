@@ -21,7 +21,7 @@ mismo commit. Los tests que se nombran están en la spec.
 
 ## 4. Documentación
 
-- [ ] 4.1 Actualizar la documentación: en `AGENTS.md`, el estado, `configuracion` hecho en el orden previsto y sin las horas de prueba al compilar; en `docs/guia.md`, cómo abrir la configuración, las horas y la carpeta elegibles, y desactivar en lugar de "Forzar detención". Se verifica leyéndolos contra la spec y con `./gradlew check` (test: none — solo cambia documentación)
+- [x] 4.1 Actualizar la documentación: en `AGENTS.md`, el estado, `configuracion` hecho en el orden previsto y sin las horas de prueba al compilar; en `docs/guia.md`, cómo abrir la configuración, las horas y la carpeta elegibles, y desactivar en lugar de "Forzar detención". Se verifica leyéndolos contra la spec y con `./gradlew check` (test: none — solo cambia documentación)
 
 ## Workflow follow-up
 
