@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1130" viewBox="0 0 1600 1130" font-family="Helvetica, Arial, sans-serif">
-<rect width="1600" height="1130" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1400" viewBox="0 0 1600 1400" font-family="Helvetica, Arial, sans-serif">
+<rect width="1600" height="1400" fill="#ffffff"/>
 <text x="50" y="62" font-size="36" font-weight="bold" fill="#1f2937">Cableado del cargador de la Xoom con el DOMO-18-1G</text>
 <text x="50" y="98" font-size="21" fill="#4b5563">El módulo prende y apaga los 220 V que llegan al cargador original. El cargador no se corta ni se modifica.</text>
 
@@ -44,10 +44,10 @@
 <rect x="622" y="380" width="84" height="40" rx="6"/><rect x="784" y="380" width="84" height="40" rx="6"/>
 </g>
 <g font-size="18" font-weight="bold" text-anchor="middle" fill="#1f2937">
-<text x="664" y="306">L entra</text><text x="826" y="306">L sale</text>
-<text x="664" y="406">N entra</text><text x="826" y="406">N sale</text>
+<text x="664" y="306">L-in</text><text x="826" y="306">L-out</text>
+<text x="664" y="406">N-in</text><text x="826" y="406">N-out</text>
 </g>
-<text x="745" y="447" font-size="17" font-weight="bold" text-anchor="middle" fill="#b91c1c">bornes a confirmar</text>
+<text x="745" y="447" font-size="17" text-anchor="middle" fill="#1e40af">orden real: ver abajo</text>
 <text x="675" y="562" font-size="19" text-anchor="middle" fill="#15803d">La tierra pasa de largo: no se conecta al módulo</text>
 
 <!-- toma hembra -->
@@ -84,11 +84,40 @@
 <text x="635" y="700" font-size="23" font-weight="bold" fill="#1f2937">Materiales</text>
 <g font-size="20" fill="#1f2937"><text x="635" y="737">• Ficha y toma de 10 A con tierra, norma IRAM</text><text x="635" y="770">• Cable de 3 x 1 mm²</text><text x="635" y="803">• Portafusible con fusible de 1 A lento</text><text x="635" y="836">• Caja aislante, 2 prensacables y borneras</text></g>
 
-<rect x="50" y="895" width="1500" height="190" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="3"/>
-<text x="75" y="937" font-size="24" font-weight="bold" fill="#b91c1c">Antes de conectar</text>
+<!-- bornes -->
+<rect x="50" y="895" width="1500" height="245" rx="14" fill="#e0ecff" stroke="#2563eb" stroke-width="3"/>
+<text x="75" y="937" font-size="24" font-weight="bold" fill="#1e40af">Bornes del módulo, de izquierda a derecha, con la etiqueta de frente</text>
+<rect x="75" y="1000" width="1450" height="56" rx="6" fill="#15803d"/>
+<text x="196" y="985" font-size="23" font-weight="bold" text-anchor="middle" fill="#1f2937">L-out</text>
+<circle cx="196" cy="1028" r="20" fill="#1f2937"/><path d="M185 1039L207 1017" stroke="#9ca3af" stroke-width="5"/>
+<text x="196" y="1090" font-size="21" font-weight="bold" text-anchor="middle" fill="#8b4a1f">Toma</text>
+<text x="196" y="1117" font-size="19" text-anchor="middle" fill="#8b4a1f">fase</text>
+<text x="438" y="985" font-size="23" font-weight="bold" text-anchor="middle" fill="#1f2937">L-in</text>
+<circle cx="438" cy="1028" r="20" fill="#1f2937"/><path d="M427 1039L449 1017" stroke="#9ca3af" stroke-width="5"/>
+<text x="438" y="1090" font-size="21" font-weight="bold" text-anchor="middle" fill="#8b4a1f">Enchufe</text>
+<text x="438" y="1117" font-size="19" text-anchor="middle" fill="#8b4a1f">fase, con fusible</text>
+<text x="680" y="985" font-size="23" font-weight="bold" text-anchor="middle" fill="#1f2937">N-out</text>
+<circle cx="680" cy="1028" r="20" fill="#1f2937"/><path d="M669 1039L691 1017" stroke="#9ca3af" stroke-width="5"/>
+<text x="680" y="1090" font-size="21" font-weight="bold" text-anchor="middle" fill="#0b78ad">Toma</text>
+<text x="680" y="1117" font-size="19" text-anchor="middle" fill="#0b78ad">neutro</text>
+<text x="922" y="985" font-size="23" font-weight="bold" text-anchor="middle" fill="#1f2937">N-in</text>
+<circle cx="922" cy="1028" r="20" fill="#1f2937"/><path d="M911 1039L933 1017" stroke="#9ca3af" stroke-width="5"/>
+<text x="922" y="1090" font-size="21" font-weight="bold" text-anchor="middle" fill="#0b78ad">Enchufe</text>
+<text x="922" y="1117" font-size="19" text-anchor="middle" fill="#0b78ad">neutro</text>
+<text x="1164" y="985" font-size="23" font-weight="bold" text-anchor="middle" fill="#1f2937">N-in</text>
+<circle cx="1164" cy="1028" r="20" fill="#1f2937"/><path d="M1153 1039L1175 1017" stroke="#9ca3af" stroke-width="5"/>
+<text x="1164" y="1090" font-size="21" font-weight="bold" text-anchor="middle" fill="#6b7280">Vacío</text>
+<text x="1164" y="1117" font-size="19" text-anchor="middle" fill="#6b7280">igual al de al lado</text>
+<text x="1406" y="985" font-size="23" font-weight="bold" text-anchor="middle" fill="#1f2937">S</text>
+<circle cx="1406" cy="1028" r="20" fill="#1f2937"/><path d="M1395 1039L1417 1017" stroke="#9ca3af" stroke-width="5"/>
+<text x="1406" y="1090" font-size="21" font-weight="bold" text-anchor="middle" fill="#6b7280">Vacío</text>
+<text x="1406" y="1117" font-size="19" text-anchor="middle" fill="#6b7280">para una tecla</text>
+
+<rect x="50" y="1170" width="1500" height="190" rx="14" fill="#fef2f2" stroke="#dc2626" stroke-width="3"/>
+<text x="75" y="1212" font-size="24" font-weight="bold" fill="#b91c1c">Antes de conectar</text>
 <g font-size="20" fill="#1f2937">
-<text x="75" y="974">• No cablear hasta comparar los cuatro bornes con la etiqueta del módulo: el fabricante no los publica.</text>
-<text x="75" y="1008">• Armar siempre desenchufado de la pared. Que lo haga o lo revise un electricista.</text>
-<text x="75" y="1042">• Módulo “apagado” no significa sin tensión: puede cortar un solo cable.</text>
+<text x="75" y="1249">• L-out y L-in están juntos: no confundirlos. Comparar cada cable con la etiqueta antes de cerrar la caja.</text>
+<text x="75" y="1283">• Armar siempre desenchufado de la pared. Que lo haga o lo revise un electricista.</text>
+<text x="75" y="1317">• Módulo “apagado” no significa sin tensión: según la etiqueta, corta solo la fase.</text>
 </g>
 </svg>

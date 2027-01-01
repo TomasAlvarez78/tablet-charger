@@ -4,7 +4,18 @@
 
 ![Cableado](cableado.png)
 
-**No cablear todavía:** los nombres de los bornes del DOMO-18-1G son supuestos. Primero hay que compararlos con la etiqueta del módulo.
+Los bornes salen de la etiqueta del módulo. De izquierda a derecha, con la etiqueta de frente:
+
+| Borne | Qué va |
+|---|---|
+| L-out | Fase hacia la toma hembra |
+| L-in | Fase que viene del enchufe, después del fusible |
+| N-out | Neutro hacia la toma hembra |
+| N-in | Neutro que viene del enchufe |
+| N-in (el segundo) | Vacío: la etiqueta lo muestra unido al anterior |
+| S | Vacío: es para una tecla de pared |
+
+Datos de la etiqueta: 90 a 250 V, hasta 10 A (2200 W), WiFi de 2,4 GHz.
 
 ### Materiales
 
@@ -18,12 +29,12 @@
 
 Trabajar siempre desenchufado de la pared. Conviene que lo haga o lo revise un electricista.
 
-1. Confirmar los bornes con la etiqueta del módulo.
-2. Fase (marrón): del enchufe al fusible, y del fusible a la entrada L.
-3. Neutro (celeste): del enchufe a la entrada N.
-4. Salidas L y N del módulo: a la toma hembra.
+1. Identificar cada cable con el tester y marcarlo, sobre todo si son todos del mismo color.
+2. Fase (marrón): del enchufe al fusible, y del fusible a `L-in`.
+3. Neutro (celeste): del enchufe al primer `N-in`.
+4. `L-out` y `N-out`: a la toma hembra.
 5. Tierra (verde y amarillo): directo del enchufe a la toma, sin pasar por el módulo.
-6. Si el módulo trae bornes S1 y S2, dejarlos sin conectar.
+6. El segundo `N-in` y `S` quedan sin conectar.
 7. Ajustar los prensacables y cerrar la caja.
 8. Con el tester y todo desenchufado: continuidad de tierra a tierra, y ningún contacto entre fase, neutro y tierra. La fase puede no dar continuidad hasta la toma, porque el módulo está apagado.
 9. Primera hora de uso con alguien presente. Si algo se calienta o huele, desenchufar.
