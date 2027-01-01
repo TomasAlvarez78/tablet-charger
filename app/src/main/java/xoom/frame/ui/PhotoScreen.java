@@ -25,7 +25,8 @@ public class PhotoScreen extends FrameLayout {
     private final Runnable hideGear = this::hideGear;
     private Bitmap photo;
 
-    public PhotoScreen(Context context) {
+    /** Runs onGear after each touch on the gear. */
+    public PhotoScreen(Context context, Runnable onGear) {
         super(context);
         setBackgroundColor(Color.BLACK);
 
@@ -41,6 +42,7 @@ public class PhotoScreen extends FrameLayout {
 
         gear = new ImageView(context);
         gear.setImageResource(R.drawable.gear);
+        gear.setOnClickListener(view -> onGear.run());
         // At the top, as Android has its bar at the bottom.
         LayoutParams corner =
                 new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.WRAP_CONTENT, Gravity.TOP | Gravity.RIGHT);

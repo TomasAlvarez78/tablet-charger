@@ -9,18 +9,27 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.WindowManager;
 import java.util.Calendar;
+import xoom.frame.core.FrameSettings;
+import xoom.frame.core.PhotoHours;
 import xoom.frame.power.ScreenPower;
 import xoom.frame.ui.PhotoScreen;
+import xoom.frame.ui.SettingsScreen;
 import xoom.frame.ui.SettingsStore;
 
-/** Runs the carousel while the app is in sight. It shows the name of the app until the first search ends. */
+/**
+ * Shows the photos while the app is in sight, or the settings over them. It shows the name of the app until the first search
+ * ends.
+ */
 public class MainActivity extends Activity {
     private static final long BAR_DELAY_MS = 2_000;
+    private static final long UNUSED_TIME_MS = 60_000;
 
     private final Handler handler = new Handler(Looper.getMainLooper());
-    private final Runnable dimBar = this::dimBar;
+    private final Runnable updateBar = this::updateBar;
+    private final Runnable closeSettings = this::closeSettings;
     /** Hears the start of every minute, so the screen is let go on time even if no photo changes. */
     private final BroadcastReceiver everyMinute = new BroadcastReceiver() {
         @Override
@@ -30,7 +39,10 @@ public class MainActivity extends Activity {
     };
     private SettingsStore store;
     private PhotoScreen screen;
+    /** Runs only while the app is in sight and the settings are closed. */
     private CarouselRunner carousel;
+    /** Null while they are closed. */
+    private SettingsScreen settings;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -38,7 +50,7 @@ public class MainActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD);
 
         store = new SettingsStore(this);
-        screen = new PhotoScreen(this);
+        screen = new PhotoScreen(this, this::openSettings);
         // The title is the app label, from the manifest.
         screen.showText(getTitle());
         setContentView(screen);
@@ -48,21 +60,25 @@ public class MainActivity extends Activity {
     @Override
     protected void onStart() {
         super.onStart();
-        updateScreenPower();
-        FrameSchedule.scheduleNextStart(this, StartReceiver.class, store.load(), Calendar.getInstance());
+        followSchedule();
         registerReceiver(everyMinute, new IntentFilter(Intent.ACTION_TIME_TICK));
         if (hasWindowFocus()) {
             // It came back without losing the focus, so nothing else repeats the request that onStop cancelled.
-            dimBarLater();
+            updateBarLater();
         }
-        carousel.start();
+        if (store.load().enabled) {
+            carousel.start();
+        } else {
+            openSettings();
+        }
     }
 
     @Override
     protected void onStop() {
         unregisterReceiver(everyMinute);
-        handler.removeCallbacks(dimBar);
+        handler.removeCallbacks(updateBar);
         carousel.stop();
+        removeSettings();
         super.onStop();
     }
 
@@ -76,21 +92,98 @@ public class MainActivity extends Activity {
     public void onWindowFocusChanged(boolean hasFocus) {
         super.onWindowFocusChanged(hasFocus);
         if (hasFocus) {
-            dimBarLater();
+            updateBarLater();
         } else {
-            handler.removeCallbacks(dimBar);
+            handler.removeCallbacks(updateBar);
         }
     }
 
     /** Android clears the request shortly after unlocking, when the app already has the focus, so it has to wait. */
-    private void dimBarLater() {
-        handler.removeCallbacks(dimBar);
-        handler.postDelayed(dimBar, BAR_DELAY_MS);
+    private void updateBarLater() {
+        handler.removeCallbacks(updateBar);
+        handler.postDelayed(updateBar, BAR_DELAY_MS);
     }
 
-    private void dimBar() {
+    /** Dims the bar over the photos. With the settings open it is lit, so that the back button can be seen. */
+    private void updateBar() {
         // Not HIDE_NAVIGATION: tablets don't hide the bar, and Android would keep the first touch for itself.
-        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LOW_PROFILE);
+        int visibility = settings == null ? View.SYSTEM_UI_FLAG_LOW_PROFILE : View.SYSTEM_UI_FLAG_VISIBLE;
+        getWindow().getDecorView().setSystemUiVisibility(visibility);
+    }
+
+    /** Called by Android on every touch or key. */
+    @Override
+    public void onUserInteraction() {
+        super.onUserInteraction();
+        closeSettingsLater();
+    }
+
+    /** Goes from the settings to the photos, or out of the app if there are none to go to. */
+    @Override
+    public void onBackPressed() {
+        if (settings != null && store.load().enabled) {
+            closeSettings();
+        } else {
+            super.onBackPressed();
+        }
+    }
+
+    private void openSettings() {
+        // Two quick touches on the gear may arrive before the settings cover it.
+        if (settings != null) {
+            return;
+        }
+        carousel.stop();
+        settings = new SettingsScreen(this, store.load(), this::applyChosen);
+        addContentView(settings, new ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        updateBar();
+        closeSettingsLater();
+    }
+
+    /** Goes back to the photos. */
+    private void closeSettings() {
+        removeSettings();
+        updateBarLater();
+        carousel.start();
+    }
+
+    private void removeSettings() {
+        handler.removeCallbacks(closeSettings);
+        if (settings != null) {
+            ((ViewGroup) settings.getParent()).removeView(settings);
+            settings = null;
+        }
+    }
+
+    /** Starts the minute without use again. While the frame is disabled there are no photos to go back to. */
+    private void closeSettingsLater() {
+        handler.removeCallbacks(closeSettings);
+        if (settings != null && store.load().enabled) {
+            handler.postDelayed(closeSettings, UNUSED_TIME_MS);
+        }
+    }
+
+    /** Saves and applies what is on the settings screen, except the hours if they aren't valid. */
+    private void applyChosen() {
+        // A touch that was under way may end after the settings were closed.
+        if (settings == null) {
+            return;
+        }
+        int start = settings.chosenStart();
+        int end = settings.chosenEnd();
+        FrameSettings chosen = store.load().withEnabled(settings.chosenEnabled()).withHours(start, end);
+        store.save(chosen);
+        settings.showWarning(
+                PhotoHours.areValid(start, end) ? null : FrameSchedule.hoursOf(chosen).stillApplyText());
+        followSchedule();
+        // Again, as the switch decides whether they close.
+        closeSettingsLater();
+    }
+
+    private void followSchedule() {
+        updateScreenPower();
+        FrameSchedule.scheduleNextStart(this, StartReceiver.class, store.load(), Calendar.getInstance());
     }
 
     /** Only between onStart and onStop: asking for it with the screen off could turn it on later. */

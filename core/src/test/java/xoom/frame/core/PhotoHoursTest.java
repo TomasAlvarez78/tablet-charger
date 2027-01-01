@@ -111,6 +111,15 @@ public class PhotoHoursTest {
         assertValid(false, 24 * 60, 25 * 60);
     }
 
+    @Test
+    public void explainsWhichHoursStillApply() {
+        PhotoHours lastValid = new PhotoHours(9 * 60 + 5, 21 * 60);
+
+        assertEquals(
+                "La hora de fin tiene que ser posterior a la de inicio. Sigue valiendo de 9:05 a 21:00.",
+                lastValid.stillApplyText());
+    }
+
     private static void assertValid(boolean expected, int startMinute, int endMinute) {
         assertEquals(startMinute + " to " + endMinute, expected, PhotoHours.areValid(startMinute, endMinute));
     }

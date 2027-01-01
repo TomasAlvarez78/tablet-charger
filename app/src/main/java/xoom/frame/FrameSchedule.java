@@ -36,7 +36,7 @@ class FrameSchedule {
         }
     }
 
-    private static PhotoHours hoursOf(FrameSettings settings) {
+    static PhotoHours hoursOf(FrameSettings settings) {
         return new PhotoHours(settings.startMinute, settings.endMinute);
     }
 }

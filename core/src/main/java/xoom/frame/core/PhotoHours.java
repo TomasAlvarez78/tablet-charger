@@ -20,6 +20,12 @@ public class PhotoHours {
         return startMinute >= 0 && startMinute < endMinute && endMinute < MINUTES_PER_DAY;
     }
 
+    /** What to say when the hours chosen aren't valid and these ones still apply. */
+    public String stillApplyText() {
+        return "La hora de fin tiene que ser posterior a la de inicio. Sigue valiendo de "
+                + text(startMinute) + " a " + text(endMinute) + ".";
+    }
+
     public boolean isPhotoTime(Calendar now) {
         int minute = now.get(Calendar.HOUR_OF_DAY) * 60 + now.get(Calendar.MINUTE);
         return minute >= startMinute && minute < endMinute;
@@ -29,6 +35,12 @@ public class PhotoHours {
     public Calendar nextStart(Calendar now) {
         Calendar today = startInDays(now, 0);
         return today.after(now) ? today : startInDays(now, 1);
+    }
+
+    /** Gives "9:05" for 545. */
+    private static String text(int minuteOfDay) {
+        int minute = minuteOfDay % 60;
+        return minuteOfDay / 60 + (minute < 10 ? ":0" : ":") + minute;
     }
 
     /** Sets the date and the time instead of adding 24 hours, as a day may have 23 or 25. */
