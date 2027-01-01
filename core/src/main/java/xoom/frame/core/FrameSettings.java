@@ -57,4 +57,8 @@ public class FrameSettings {
                 ? new FrameSettings(enabled, newStartMinute, newEndMinute, folder)
                 : this;
     }
+
+    public FrameSettings withFolder(String newFolder) {
+        return new FrameSettings(enabled, startMinute, endMinute, newFolder);
+    }
 }

@@ -10,44 +10,57 @@ import android.widget.LinearLayout;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.TimePicker;
+import java.util.List;
+import xoom.frame.core.FolderCount;
 import xoom.frame.core.FrameSettings;
 
 /** The settings, over the photos. It tells when something was chosen, and neither saves nor decides anything. */
 public class SettingsScreen extends LinearLayout {
     private static final int TEXT_SIZE_SP = 22;
     private static final int SPACE_DP = 32;
+    private static final int WARNING_WIDTH_DP = 400;
 
-    private final int space = Math.round(SPACE_DP * getResources().getDisplayMetrics().density);
+    private final float density = getResources().getDisplayMetrics().density;
+    private final int space = Math.round(SPACE_DP * density);
     private final Switch enabled;
     private final TimePicker start;
     private final TimePicker end;
     private final TextView warning;
+    private final FolderList folders;
 
     /** Starts with those settings, and runs onChosen after each change. */
     public SettingsScreen(Context context, FrameSettings settings, Runnable onChosen) {
         // Only here, as the theme of the app is an old one, without these controls.
         super(new ContextThemeWrapper(context, android.R.style.Theme_Holo));
-        setOrientation(VERTICAL);
         setBackgroundColor(Color.BLACK);
         setPadding(space, space, space, space);
         // Both pickers have the same ids inside, so Android would give one the hours of the other when restoring them.
         setSaveFromParentEnabled(false);
 
+        LinearLayout controls = new LinearLayout(getContext());
+        controls.setOrientation(VERTICAL);
+        addWrapped(this, controls);
+
         enabled = new Switch(getContext());
         enabled.setText("Portarretratos activado");
         enabled.setTextSize(TEXT_SIZE_SP);
         enabled.setChecked(settings.enabled);
-        addWrapped(this, enabled);
+        addWrapped(controls, enabled);
 
         LinearLayout hours = new LinearLayout(getContext());
         hours.setPadding(0, space, 0, 0);
         start = addPicker(hours, "Hora de inicio", settings.startMinute);
         end = addPicker(hours, "Hora de fin", settings.endMinute);
-        addWrapped(this, hours);
+        addWrapped(controls, hours);
 
         warning = newText(null);
         warning.setTextColor(getResources().getColor(android.R.color.holo_orange_light));
-        addWrapped(this, warning);
+        // About the width of the hours, so that a long warning doesn't take the place of the folders.
+        warning.setMaxWidth(Math.round(WARNING_WIDTH_DP * density));
+        addWrapped(controls, warning);
+
+        folders = new FolderList(getContext(), settings.folder, onChosen);
+        addView(folders, new LayoutParams(0, LayoutParams.MATCH_PARENT, 1));
 
         // Last, because setting the first values would also count as choosing them, one half of an hour at a time.
         enabled.setOnCheckedChangeListener((view, checked) -> onChosen.run());
@@ -66,6 +79,16 @@ public class SettingsScreen extends LinearLayout {
 
     public int chosenEnd() {
         return minuteOf(end);
+    }
+
+    /** Path inside the storage, like the one in FrameSettings. */
+    public String chosenFolder() {
+        return folders.chosen();
+    }
+
+    /** Shows the folders to choose from. Until then, it says that they are being looked for. */
+    public void showFolders(List<FolderCount> found) {
+        folders.show(found);
     }
 
     /** Shows a text next to the hours, or nothing if it is null. */

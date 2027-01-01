@@ -53,6 +53,15 @@ public class FrameSettingsTest {
     }
 
     @Test
+    public void changesOnlyTheFolder() {
+        FrameSettings disabled = FrameSettings.from(chosen());
+        assertSettings(false, NINE_THIRTY, TWENTY_ONE, "DCIM/Camera", disabled.withFolder("DCIM/Camera"));
+
+        FrameSettings enabled = chosenWith(FrameSettings.ENABLED, true);
+        assertSettings(true, NINE_THIRTY, TWENTY_ONE, "DCIM/Camera", enabled.withFolder("DCIM/Camera"));
+    }
+
+    @Test
     public void keepsTheLastValidHours() {
         FrameSettings settings = FrameSettings.from(chosen());
 

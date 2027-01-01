@@ -43,6 +43,8 @@ public class MainActivity extends Activity {
     private CarouselRunner carousel;
     /** Null while they are closed. */
     private SettingsScreen settings;
+    /** The one for the settings that are open. */
+    private FolderSearch folderSearch;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -134,9 +136,12 @@ public class MainActivity extends Activity {
             return;
         }
         carousel.stop();
-        settings = new SettingsScreen(this, store.load(), this::applyChosen);
+        FrameSettings saved = store.load();
+        settings = new SettingsScreen(this, saved, this::applyChosen);
         addContentView(settings, new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
+        folderSearch = new FolderSearch(settings, saved.folder);
+        folderSearch.execute();
         updateBar();
         closeSettingsLater();
     }
@@ -151,6 +156,9 @@ public class MainActivity extends Activity {
     private void removeSettings() {
         handler.removeCallbacks(closeSettings);
         if (settings != null) {
+            // The photos wait for it to end.
+            folderSearch.abandon();
+            folderSearch = null;
             ((ViewGroup) settings.getParent()).removeView(settings);
             settings = null;
         }
@@ -172,8 +180,18 @@ public class MainActivity extends Activity {
         }
         int start = settings.chosenStart();
         int end = settings.chosenEnd();
-        FrameSettings chosen = store.load().withEnabled(settings.chosenEnabled()).withHours(start, end);
+        FrameSettings before = store.load();
+        FrameSettings chosen = before
+                .withEnabled(settings.chosenEnabled())
+                .withHours(start, end)
+                .withFolder(settings.chosenFolder());
         store.save(chosen);
+        if (!chosen.folder.equals(before.folder)) {
+            // Right now, so that no photo of the other folder is seen again, however the settings are closed.
+            screen.clear();
+            // The other one is stopped, as the settings are open. This one starts when they are closed.
+            carousel = new CarouselRunner(screen, chosen.folder);
+        }
         settings.showWarning(
                 PhotoHours.areValid(start, end) ? null : FrameSchedule.hoursOf(chosen).stillApplyText());
         followSchedule();
