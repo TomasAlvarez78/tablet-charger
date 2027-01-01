@@ -5,7 +5,7 @@ y van en el mismo commit.
 
 ## 1. Reglas
 
-- [ ] 1.1 Agregar `PhotoHours` en `core`: con los minutos de inicio y fin, dice si una hora es de fotos y cuándo es el próximo inicio. Se verifica con `./gradlew check` y `PhotoHoursTest`: `startsAtEightAndEndsAtTwentyThree`, `midnightIsNotPhotoTime`, `nextStartIsTodayBeforeEight`, `nextStartIsTomorrowFromEight`, `nextStartCrossesTheYear`
+- [x] 1.1 Agregar `PhotoHours` en `core`: con los minutos de inicio y fin, dice si una hora es de fotos y cuándo es el próximo inicio. Se verifica con `./gradlew check` y `PhotoHoursTest`: `startsAtEightAndEndsAtTwentyThree`, `midnightIsNotPhotoTime`, `nextStartIsTodayBeforeEight`, `nextStartIsTomorrowFromEight`, `nextStartCrossesTheYear`
 
 ## 2. Horario en la app
 
