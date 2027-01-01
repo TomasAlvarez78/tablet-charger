@@ -1,7 +1,10 @@
 package xoom.frame;
 
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertTrue;
 
+import android.content.BroadcastReceiver;
 import java.io.ByteArrayOutputStream;
 import java.io.File;
 import java.io.IOException;
@@ -9,11 +12,15 @@ import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.List;
 import java.util.Set;
 import java.util.zip.ZipFile;
 import javax.xml.parsers.DocumentBuilderFactory;
 import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.NodeList;
 
 /** Reads the built APK for the tests. The build passes its path and that of its merged manifest. */
 class BuiltApk {
@@ -34,6 +41,37 @@ class BuiltApk {
             return appPackage + name;
         }
         return name.contains(".") ? name : appPackage + "." + name;
+    }
+
+    /** Checks that Android can give the notice to the app while it is closed. */
+    static void assertHears(String notice) throws Exception {
+        List<String> receivers = receiversOf(manifest(), notice);
+        assertFalse("No enabled receiver hears " + notice, receivers.isEmpty());
+        for (String receiver : receivers) {
+            // A manifest that names a missing class builds and installs, but the app fails when the notice comes.
+            assertTrue("The APK does not define " + receiver, definedClasses().contains(receiver));
+            Class<?> type = Class.forName(receiver, false, BuiltApk.class.getClassLoader());
+            assertTrue(receiver + " is not a receiver", BroadcastReceiver.class.isAssignableFrom(type));
+        }
+    }
+
+    /** The classes of the enabled receivers that hear the notice. */
+    static List<String> receiversOf(Document manifest, String notice) {
+        List<String> found = new ArrayList<>();
+        NodeList actions = manifest.getElementsByTagName("action");
+        for (int i = 0; i < actions.getLength(); i++) {
+            Element action = (Element) actions.item(i);
+            Element filter = (Element) action.getParentNode();
+            Element receiver = (Element) filter.getParentNode();
+            if (action.getAttributeNS(ANDROID, "name").equals(notice)
+                    && receiver.getTagName().equals("receiver")
+                    && !receiver.getAttributeNS(ANDROID, "enabled").equals("false")
+                    // These notices bring no data, so a filter that asks for some never hears them.
+                    && filter.getElementsByTagName("data").getLength() == 0) {
+                found.add(className(manifest, receiver.getAttributeNS(ANDROID, "name")));
+            }
+        }
+        return found;
     }
 
     /** The classes whose code is in classes.dex, the only one that Android 4.0.4 loads, without those it only mentions. */

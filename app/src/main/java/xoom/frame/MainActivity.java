@@ -30,14 +30,16 @@ public class MainActivity extends Activity {
     private final Handler handler = new Handler(Looper.getMainLooper());
     private final Runnable updateBar = this::updateBar;
     private final Runnable closeSettings = this::closeSettings;
-    /** Hears the start of every minute, so the screen is let go on time even if no photo changes. */
+    /** Hears the start of every minute, to record the battery and let the screen go on time even if no photo changes. */
     private final BroadcastReceiver everyMinute = new BroadcastReceiver() {
         @Override
         public void onReceive(Context context, Intent intent) {
             updateScreenPower();
+            battery.minuteStarted();
         }
     };
     private SettingsStore store;
+    private BatteryLog battery;
     private PhotoScreen screen;
     /** Runs only while the app is in sight and the settings are closed. */
     private CarouselRunner carousel;
@@ -52,6 +54,7 @@ public class MainActivity extends Activity {
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD);
 
         store = new SettingsStore(this);
+        battery = new BatteryLog(this);
         screen = new PhotoScreen(this, this::openSettings);
         // The title is the app label, from the manifest.
         screen.showText(getTitle());
@@ -63,6 +66,7 @@ public class MainActivity extends Activity {
     protected void onStart() {
         super.onStart();
         followSchedule();
+        battery.appShown();
         registerReceiver(everyMinute, new IntentFilter(Intent.ACTION_TIME_TICK));
         if (hasWindowFocus()) {
             // It came back without losing the focus, so nothing else repeats the request that onStop cancelled.
@@ -78,6 +82,7 @@ public class MainActivity extends Activity {
     @Override
     protected void onStop() {
         unregisterReceiver(everyMinute);
+        battery.appHidden();
         handler.removeCallbacks(updateBar);
         carousel.stop();
         removeSettings();
@@ -186,6 +191,9 @@ public class MainActivity extends Activity {
                 .withHours(start, end)
                 .withFolder(settings.chosenFolder());
         store.save(chosen);
+        if (chosen.enabled && !before.enabled) {
+            battery.record();
+        }
         if (!chosen.folder.equals(before.folder)) {
             // Right now, so that no photo of the other folder is seen again, however the settings are closed.
             screen.clear();
