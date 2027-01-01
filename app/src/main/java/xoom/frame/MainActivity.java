@@ -67,6 +67,7 @@ public class MainActivity extends Activity {
     protected void onStart() {
         super.onStart();
         updateScreenPower();
+        FrameSchedule.scheduleNextStart(this, StartReceiver.class, Calendar.getInstance());
         registerReceiver(everyMinute, new IntentFilter(Intent.ACTION_TIME_TICK));
         if (hasWindowFocus()) {
             // It came back without losing the focus, so nothing else repeats the request that onStop cancelled.

@@ -10,7 +10,7 @@ y van en el mismo commit.
 ## 2. Horario en la app
 
 - [x] 2.1 Mantener la pantalla encendida solo en hora de fotos: las horas en `BuildConfig`, `FrameSchedule` en la raíz, `ScreenPower` en `power`, y en `MainActivity` el control de cada minuto, sacar el bloqueo y atenuar la barra 2 segundos después de recuperar el foco, según `design.md`. Se verifica con `./gradlew check` y `FrameScheduleTest`: `usesTheRealHours`; lo que se ve queda para la prueba en la tablet
-- [ ] 2.2 Encender a las 8: alarma programada desde `FrameSchedule`, `StartReceiver` con los cambios de hora y de zona, `MainActivity` como `singleTask` y el permiso `WAKE_LOCK`, aceptado en `LimitsTest`. Se verifica con `./gradlew check`, `StartReceiverTest`: `hearsClockAndZoneChanges`, y `LimitsTest`: `asksOnlyForAcceptedPermissions`, que reemplaza a `asksForNoPermissions`, y `rejectsANewPermission`, con ejemplos que no estén aceptados; el encendido queda para la prueba en la tablet
+- [x] 2.2 Encender a las 8: alarma programada desde `FrameSchedule`, `StartReceiver` con los cambios de hora y de zona, `MainActivity` como `singleTask` y el permiso `WAKE_LOCK`, aceptado en `LimitsTest`. Se verifica con `./gradlew check`, `StartReceiverTest`: `hearsClockAndZoneChanges`, y `LimitsTest`: `asksOnlyForAcceptedPermissions`, que reemplaza a `asksForNoPermissions`, y `rejectsANewPermission`, con ejemplos que no estén aceptados; el encendido queda para la prueba en la tablet
 - [ ] 2.3 Seguir el horario después de un reinicio: `StartReceiver` recibe el aviso, con el permiso `RECEIVE_BOOT_COMPLETED`, aceptado en `LimitsTest`. Se verifica con `./gradlew check`, `StartReceiverTest`: `hearsTheEndOfARestart`, y `LimitsTest`: `asksOnlyForAcceptedPermissions`
 
 ## 3. Documentación

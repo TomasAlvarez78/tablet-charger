@@ -32,7 +32,8 @@ public class LimitsTest {
     private static final List<String> ACCEPTED_DEPENDENCIES = Arrays.asList(
             "core test " + JUNIT, "core test " + HAMCREST, "app test " + JUNIT, "app test " + HAMCREST);
 
-    private static final List<String> ACCEPTED_PERMISSIONS = Collections.emptyList();
+    private static final List<String> ACCEPTED_PERMISSIONS =
+            Collections.singletonList("android.permission.WAKE_LOCK");
 
     @Test
     public void hasOnlyAcceptedDependencies() throws IOException {
@@ -62,21 +63,31 @@ public class LimitsTest {
     }
 
     @Test
-    public void asksForNoPermissions() throws Exception {
-        String path = pathFrom("xoom.manifest");
-        assertEquals(Collections.emptyList(), permissionViolations(new InputSource(new File(path).toURI().toString())));
+    public void asksOnlyForAcceptedPermissions() throws Exception {
+        List<String> permissions = permissionsIn(new InputSource(new File(pathFrom("xoom.manifest")).toURI().toString()));
+
+        for (String accepted : ACCEPTED_PERMISSIONS) {
+            assertTrue(accepted + " is not in " + permissions, permissions.contains(accepted));
+        }
+        assertEquals(Collections.emptyList(), permissionViolations(permissions));
     }
 
     @Test
     public void rejectsANewPermission() throws Exception {
+        StringBuilder accepted = new StringBuilder();
+        for (String permission : ACCEPTED_PERMISSIONS) {
+            accepted.append("<uses-permission android:name=\"").append(permission).append("\"/>");
+        }
+        assertEquals(Collections.emptyList(), permissionViolations(permissionsIn(manifestWith(accepted.toString()))));
+
         for (String tag : Arrays.asList("uses-permission", "uses-permission-sdk-23")) {
-            for (String permission : Arrays.asList("android.permission.INTERNET", "android.permission.WAKE_LOCK")) {
-                List<String> violations = permissionViolations(manifestWith(
-                        "<" + tag + " android:name=\"" + permission + "\"/>"));
-                assertNamesOnly(violations, permission);
+            // Without WRITE_EXTERNAL_STORAGE, Android doesn't let the app change the photos.
+            for (String permission : Arrays.asList(
+                    "android.permission.INTERNET", "android.permission.WRITE_EXTERNAL_STORAGE")) {
+                String added = "<" + tag + " android:name=\"" + permission + "\"/>";
+                assertNamesOnly(permissionViolations(permissionsIn(manifestWith(accepted + added))), permission);
             }
         }
-        assertEquals(Collections.emptyList(), permissionViolations(manifestWith("")));
     }
 
     private static void assertRejectsDependency(String module, String scope, String dependency) {
@@ -104,22 +115,29 @@ public class LimitsTest {
         return violations;
     }
 
-    private static List<String> permissionViolations(InputSource manifest) throws Exception {
+    private static List<String> permissionsIn(InputSource manifest) throws Exception {
         DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
         factory.setNamespaceAware(true);
         Element root = factory.newDocumentBuilder().parse(manifest).getDocumentElement();
         assertEquals("manifest", root.getTagName());
 
-        List<String> violations = new ArrayList<>();
+        List<String> permissions = new ArrayList<>();
         NodeList elements = root.getElementsByTagName("*");
         for (int i = 0; i < elements.getLength(); i++) {
             Element element = (Element) elements.item(i);
             // Also uses-permission-sdk-23, which asks for it only on newer versions.
             if (element.getTagName().startsWith("uses-permission")) {
-                String name = element.getAttributeNS("http://schemas.android.com/apk/res/android", "name");
-                if (!ACCEPTED_PERMISSIONS.contains(name)) {
-                    violations.add("The permission " + name + " is not accepted");
-                }
+                permissions.add(element.getAttributeNS("http://schemas.android.com/apk/res/android", "name"));
+            }
+        }
+        return permissions;
+    }
+
+    private static List<String> permissionViolations(List<String> permissions) {
+        List<String> violations = new ArrayList<>();
+        for (String permission : permissions) {
+            if (!ACCEPTED_PERMISSIONS.contains(permission)) {
+                violations.add("The permission " + permission + " is not accepted");
             }
         }
         return violations;
