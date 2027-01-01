@@ -89,9 +89,8 @@ public class MainActivity extends Activity {
     }
 
     private void dimBar() {
-        // Android 4.0 may not hide it on tablets: LOW_PROFILE dims it in that case.
-        getWindow().getDecorView().setSystemUiVisibility(
-                View.SYSTEM_UI_FLAG_HIDE_NAVIGATION | View.SYSTEM_UI_FLAG_LOW_PROFILE);
+        // Not HIDE_NAVIGATION: tablets don't hide the bar, and Android would keep the first touch for itself.
+        getWindow().getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LOW_PROFILE);
     }
 
     /** Only between onStart and onStop: asking for it with the screen off could turn it on later. */

@@ -15,7 +15,7 @@ mismo commit. Los tests que se nombran están en la spec.
 
 ## 3. Configuración en la pantalla
 
-- [ ] 3.1 Mostrar el engranaje 5 segundos al tocar la pantalla, en `PhotoScreen`, con su dibujo en `res/drawable`, y pedir solo atenuar la barra. Tocarlo todavía no abre nada: se conecta en la 3.2. Se verifica con `./gradlew check` y `ApkTest`: `hasTheGearAsPng`; lo que se ve queda para la prueba en la tablet
+- [x] 3.1 Mostrar el engranaje 5 segundos al tocar la pantalla, en `PhotoScreen`, con su dibujo en `res/drawable`, y pedir solo atenuar la barra. Tocarlo todavía no abre nada: se conecta en la 3.2. Se verifica con `./gradlew check` y `ApkTest`: `hasTheGearAsPng`; lo que se ve queda para la prueba en la tablet
 - [ ] 3.2 Abrir y cerrar la configuración con el interruptor y las horas: `SettingsScreen`, y en `MainActivity` qué se ve, el minuto sin uso, el botón de volver, la barra, abrir directo si está desactivado y aplicar cada cambio en el momento, con el aviso de un horario que no vale. El texto del aviso lo arma `PhotoHours`. Se verifica con `./gradlew check` y `PhotoHoursTest`: `explainsWhichHoursStillApply`; lo que se ve queda para la prueba en la tablet
 - [ ] 3.3 Elegir la carpeta: `FolderList` en `ui` y `FolderSearch` en la raíz, y otra ronda con pantalla negra al cambiarla. Se verifica con `./gradlew check` y `FrameSettingsTest`: `changesOnlyTheFolder`; lo que se ve queda para la prueba en la tablet
 

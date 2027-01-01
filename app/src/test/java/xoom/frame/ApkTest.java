@@ -5,13 +5,21 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 import android.app.Activity;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.DataInputStream;
+import java.io.IOException;
+import java.io.InputStream;
 import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import java.util.zip.CRC32;
+import java.util.zip.InflaterInputStream;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 import org.junit.Test;
@@ -23,6 +31,8 @@ import org.w3c.dom.NodeList;
 public class ApkTest {
     private static final String ANDROID = BuiltApk.ANDROID;
     private static final int DEX_HEADER_SIZE = 0x70;
+    private static final long PNG_SIGNATURE = 0x89504E470D0A1A0AL;
+    private static final int XOOM_API = 15;
 
     @Test
     public void checkBuildsTheApk() throws Exception {
@@ -83,6 +93,63 @@ public class ApkTest {
         assertTrue("The APK does not define " + screen, BuiltApk.definedClasses().contains(screen));
         Class<?> type = Class.forName(screen, false, getClass().getClassLoader());
         assertTrue(screen + " is not an activity", Activity.class.isAssignableFrom(type));
+    }
+
+    // Android 4.0.4 can't open a vector: there would be no gear, and no error when building.
+    @Test
+    public void hasTheGearAsPng() throws Exception {
+        try (ZipFile apk = BuiltApk.open()) {
+            // The Xoom's screen is mdpi.
+            ZipEntry gear = apk.getEntry("res/drawable-mdpi-v4/gear.png");
+            assertNotNull("The APK has no gear as PNG for the Xoom", gear);
+            try (InputStream in = apk.getInputStream(gear)) {
+                assertIsWholePng(in);
+            }
+
+            // The build also keeps the vector, but only for newer versions.
+            for (ZipEntry entry : Collections.list(apk.entries())) {
+                Matcher vector = Pattern.compile("res/drawable([^/]*)/gear\\.xml").matcher(entry.getName());
+                if (vector.matches()) {
+                    assertTrue("Android 4.0.4 could take " + entry.getName(), minApi(vector.group(1)) > XOOM_API);
+                }
+            }
+        }
+    }
+
+    /** The version at the end of the qualifiers of a folder, such as 21 in "-anydpi-v21", or 1 without it. */
+    private static int minApi(String qualifiers) {
+        Matcher version = Pattern.compile("-v(\\d+)$").matcher(qualifiers);
+        return version.find() ? Integer.parseInt(version.group(1)) : 1;
+    }
+
+    /** Reads it by hand, as the Android classes that open images don't work here. */
+    private static void assertIsWholePng(InputStream file) throws IOException {
+        DataInputStream in = new DataInputStream(file);
+        assertEquals("Not a PNG", PNG_SIGNATURE, in.readLong());
+        ByteArrayOutputStream pixels = new ByteArrayOutputStream();
+        String type = "";
+        while (!type.equals("IEND")) {
+            byte[] data = new byte[in.readInt()];
+            byte[] name = new byte[4];
+            in.readFully(name);
+            in.readFully(data);
+            type = new String(name, StandardCharsets.US_ASCII);
+            CRC32 sum = new CRC32();
+            sum.update(name);
+            sum.update(data);
+            assertEquals("Damaged " + type, (int) sum.getValue(), in.readInt());
+            if (type.equals("IHDR")) {
+                ByteBuffer size = ByteBuffer.wrap(data);
+                assertTrue("The PNG has no width", size.getInt() > 0);
+                assertTrue("The PNG has no height", size.getInt() > 0);
+            } else if (type.equals("IDAT")) {
+                pixels.write(data);
+            }
+        }
+        // Fails if the pixels are cut short.
+        InputStream unpacked = new InflaterInputStream(new ByteArrayInputStream(pixels.toByteArray()));
+        assertTrue("The PNG has no pixels", unpacked.read() >= 0);
+        while (unpacked.read() >= 0) { }
     }
 
     /** The full name of the class that an activity, or the target of an alias, opens. */
