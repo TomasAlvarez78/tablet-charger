@@ -36,8 +36,20 @@ public class ScreenPower {
 
     /** Wakes the tablet at that time and calls the receiver. A new alarm for the same receiver replaces the old one. */
     public static void setAlarm(Context context, Class<? extends BroadcastReceiver> receiver, long timeMs) {
-        AlarmManager alarms = (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
-        PendingIntent call = PendingIntent.getBroadcast(context, 0, new Intent(context, receiver), 0);
-        alarms.set(AlarmManager.RTC_WAKEUP, timeMs, call);
+        alarmsOf(context).set(AlarmManager.RTC_WAKEUP, timeMs, callTo(context, receiver));
+    }
+
+    /** Takes away the alarm of the receiver, if there is one. */
+    public static void cancelAlarm(Context context, Class<? extends BroadcastReceiver> receiver) {
+        alarmsOf(context).cancel(callTo(context, receiver));
+    }
+
+    private static AlarmManager alarmsOf(Context context) {
+        return (AlarmManager) context.getSystemService(Context.ALARM_SERVICE);
+    }
+
+    /** Always equal for the same receiver, which is how Android finds the alarm to replace or cancel. */
+    private static PendingIntent callTo(Context context, Class<? extends BroadcastReceiver> receiver) {
+        return PendingIntent.getBroadcast(context, 0, new Intent(context, receiver), 0);
     }
 }

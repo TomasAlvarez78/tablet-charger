@@ -23,6 +23,7 @@ import xoom.frame.core.PhotoOrder;
 import xoom.frame.photos.PhotoFolder;
 import xoom.frame.power.ScreenPower;
 import xoom.frame.ui.PhotoScreen;
+import xoom.frame.ui.SettingsStore;
 
 /** Runs the carousel while the app is in sight. It shows the name of the app until the first search ends. */
 public class MainActivity extends Activity {
@@ -43,6 +44,7 @@ public class MainActivity extends Activity {
     };
     /** Size to load the photos for. */
     private final DisplayMetrics size = new DisplayMetrics();
+    private SettingsStore store;
     private PhotoFolder folder;
     private Carousel<Bitmap> carousel;
     private PhotoScreen screen;
@@ -54,6 +56,7 @@ public class MainActivity extends Activity {
         super.onCreate(savedInstanceState);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_DISMISS_KEYGUARD);
 
+        store = new SettingsStore(this);
         File dcim = Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DCIM);
         folder = new PhotoFolder(new File(dcim, FOLDER));
         carousel = new Carousel<>(new PhotoOrder(new Random()), loaderFor(folder, size));
@@ -67,7 +70,7 @@ public class MainActivity extends Activity {
     protected void onStart() {
         super.onStart();
         updateScreenPower();
-        FrameSchedule.scheduleNextStart(this, StartReceiver.class, Calendar.getInstance());
+        FrameSchedule.scheduleNextStart(this, StartReceiver.class, store.load(), Calendar.getInstance());
         registerReceiver(everyMinute, new IntentFilter(Intent.ACTION_TIME_TICK));
         if (hasWindowFocus()) {
             // It came back without losing the focus, so nothing else repeats the request that onStop cancelled.
@@ -119,7 +122,7 @@ public class MainActivity extends Activity {
     /** Only between onStart and onStop: asking for it with the screen off could turn it on later. */
     private void updateScreenPower() {
         // A new Calendar every time, as it keeps the time zone it was created with.
-        ScreenPower.keepOn(getWindow(), FrameSchedule.isPhotoTime(Calendar.getInstance()));
+        ScreenPower.keepOn(getWindow(), FrameSchedule.isPhotoTime(store.load(), Calendar.getInstance()));
     }
 
     private void search() {
