@@ -11,6 +11,7 @@ import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.TimePicker;
 import java.util.List;
+import xoom.frame.core.BatteryRecord;
 import xoom.frame.core.FolderCount;
 import xoom.frame.core.FrameSettings;
 
@@ -28,8 +29,8 @@ public class SettingsScreen extends LinearLayout {
     private final TextView warning;
     private final FolderList folders;
 
-    /** Starts with those settings, and runs onChosen after each change. */
-    public SettingsScreen(Context context, FrameSettings settings, Runnable onChosen) {
+    /** Starts with those settings and the saved battery records, and runs onChosen after each change. */
+    public SettingsScreen(Context context, FrameSettings settings, List<BatteryRecord> records, Runnable onChosen) {
         // Only here, as the theme of the app is an old one, without these controls.
         super(new ContextThemeWrapper(context, android.R.style.Theme_Holo));
         setBackgroundColor(Color.BLACK);
@@ -39,7 +40,7 @@ public class SettingsScreen extends LinearLayout {
 
         LinearLayout controls = new LinearLayout(getContext());
         controls.setOrientation(VERTICAL);
-        addWrapped(this, controls);
+        addView(controls, new LayoutParams(LayoutParams.WRAP_CONTENT, LayoutParams.MATCH_PARENT));
 
         enabled = new Switch(getContext());
         enabled.setText("Portarretratos activado");
@@ -58,6 +59,11 @@ public class SettingsScreen extends LinearLayout {
         // About the width of the hours, so that a long warning doesn't take the place of the folders.
         warning.setMaxWidth(Math.round(WARNING_WIDTH_DP * density));
         addWrapped(controls, warning);
+
+        BatteryPanel battery = new BatteryPanel(getContext(), records);
+        battery.setPadding(0, space, space, 0);
+        // As wide as the hours, and as tall as what they leave. Only it scrolls, so the hours are always in sight.
+        controls.addView(battery, new LayoutParams(LayoutParams.MATCH_PARENT, 0, 1));
 
         folders = new FolderList(getContext(), settings.folder, onChosen);
         addView(folders, new LayoutParams(0, LayoutParams.MATCH_PARENT, 1));

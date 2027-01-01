@@ -187,6 +187,45 @@ public class BatteryReportTest {
         assertAverages(enough, "baja 6,0 % por hora", TOO_LITTLE, TOO_LITTLE);
     }
 
+    @Test
+    public void saysOneRecord() {
+        long timeMs = timeAt("America/Argentina/Buenos_Aires", 14) + 15 * MINUTE;
+        BatteryRecord with = new BatteryRecord(timeMs, 300 * MINUTE, 78, true, true, 312, 4050);
+        BatteryRecord without = new BatteryRecord(timeMs, 300 * MINUTE, 78, false, true, 312, 4050);
+
+        Locale original = Locale.getDefault();
+        try {
+            for (Locale locale : new Locale[] {Locale.US, new Locale("es", "AR")}) {
+                Locale.setDefault(locale);
+                assertLatest(Arrays.asList(with), "01/01 14:15 · 78 % · con cargador · 31,2 °C · 4,05 V");
+                assertLatest(Arrays.asList(without), "01/01 14:15 · 78 % · sin cargador · 31,2 °C · 4,05 V");
+            }
+        } finally {
+            Locale.setDefault(original);
+        }
+    }
+
+    @Test
+    public void listsTheLastTwentyNewestFirst() {
+        Log log = new Log();
+        log.timeMs = timeAt("America/Argentina/Buenos_Aires", 14);
+        for (int minute = 0; minute < 25; minute++) {
+            log.record(80 - minute, false, true).pass(1);
+        }
+
+        String[] expected = new String[20];
+        for (int i = 0; i < 20; i++) {
+            expected[i] = "01/01 14:" + (i < 15 ? "" : "0") + (24 - i) + " · " + (56 + i)
+                    + " % · sin cargador · 25,0 °C · 3,90 V";
+        }
+        assertLatest(log.records, expected);
+    }
+
+    @Test
+    public void saysThereAreNoRecords() {
+        assertLatest(new ArrayList<BatteryRecord>(), "Todavía no hay anotaciones");
+    }
+
     /** Six pairs of records in use, losing 2 % in each. */
     private static Log everySoManyMinutes(int minutes) {
         Log log = new Log();
@@ -208,6 +247,17 @@ public class BatteryReportTest {
                 Arrays.asList(
                         "En uso: " + inUse, "Al cargar, en uso: " + charging, "Dormida o fuera de la app: " + asleep),
                 BatteryReport.averages(log.records));
+    }
+
+    /** The texts show the time of the tablet, so this sets its time zone. */
+    private static void assertLatest(List<BatteryRecord> records, String... expected) {
+        TimeZone original = TimeZone.getDefault();
+        try {
+            TimeZone.setDefault(TimeZone.getTimeZone("America/Argentina/Buenos_Aires"));
+            assertEquals(Arrays.asList(expected), BatteryReport.latest(records));
+        } finally {
+            TimeZone.setDefault(original);
+        }
     }
 
     /** Adds records the way the app does. Each part lasts until the next record, which has to follow it. */

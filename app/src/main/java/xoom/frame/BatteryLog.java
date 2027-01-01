@@ -3,6 +3,7 @@ package xoom.frame;
 import android.content.Context;
 import java.io.File;
 import java.util.Calendar;
+import java.util.List;
 import xoom.frame.core.BatteryRecord;
 import xoom.frame.power.BatteryFile;
 import xoom.frame.power.BatteryReader;
@@ -43,6 +44,11 @@ class BatteryLog {
         if (BatteryRecord.isDue(Calendar.getInstance())) {
             record();
         }
+    }
+
+    /** The saved records, in the order they were made. Also while the frame is disabled. */
+    List<BatteryRecord> records() {
+        return file.read();
     }
 
     void record() {

@@ -11,7 +11,7 @@ mismo commit. Los tests que se nombran están en la spec.
 ## 2. La app anota y muestra
 
 - [x] 2.1 Anotar la batería: `BatteryReader` en `power`, `BatteryLog` y `ChargerReceiver` en la raíz, los dos avisos del cargador en el manifiesto, y las llamadas en `MainActivity`. Sin permisos nuevos, y sin tocar `StartReceiver`. Se verifica con `./gradlew check` y `ChargerReceiverTest`: `hearsTheCharger`, `isNotTheOneThatTurnsTheScreenOn`; lo demás queda para la prueba en la tablet
-- [ ] 2.2 Mostrar la sección "Batería": los textos de las últimas 20 anotaciones en `BatteryReport`, `BatteryPanel` en `ui`, y su lugar en `SettingsScreen`. Se verifica con `./gradlew check` y `BatteryReportTest`: `saysOneRecord`, `listsTheLastTwentyNewestFirst`, `saysThereAreNoRecords`; lo que se ve queda para la prueba en la tablet
+- [x] 2.2 Mostrar la sección "Batería": los textos de las últimas 20 anotaciones en `BatteryReport`, `BatteryPanel` en `ui`, y su lugar en `SettingsScreen`. Se verifica con `./gradlew check` y `BatteryReportTest`: `saysOneRecord`, `listsTheLastTwentyNewestFirst`, `saysThereAreNoRecords`; lo que se ve queda para la prueba en la tablet
 
 ## 3. Documentación
 

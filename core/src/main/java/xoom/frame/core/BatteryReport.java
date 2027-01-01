@@ -1,7 +1,12 @@
 package xoom.frame.core;
 
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Collections;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
 
 /** Sums up the battery records in the texts that the settings show. */
 public class BatteryReport {
@@ -10,6 +15,7 @@ public class BatteryReport {
     private static final long MAX_CLOCK_DIFFERENCE_MS = MINUTE_MS;
     private static final long MAX_GAP_IN_SIGHT_MS = 20 * MINUTE_MS;
     private static final int FULL = 100;
+    private static final int MAX_LATEST = 20;
 
     private BatteryReport() {
     }
@@ -47,6 +53,35 @@ public class BatteryReport {
             current.endStretch();
         }
         return Arrays.asList(inUse.text(), charging.text(), asleep.text());
+    }
+
+    /**
+     * Gives the texts of the last 20 records, the newest first, or a single text that says there are none. The records go
+     * in the order they were saved, and their times are read in the time zone of the tablet.
+     */
+    public static List<String> latest(List<BatteryRecord> records) {
+        if (records.isEmpty()) {
+            return Collections.singletonList("Todavía no hay anotaciones");
+        }
+        List<String> texts = new ArrayList<>();
+        // By their place and not by their time, as the date of the tablet may have gone back.
+        for (int i = records.size() - 1; i >= 0 && texts.size() < MAX_LATEST; i--) {
+            texts.add(textOf(records.get(i)));
+        }
+        return texts;
+    }
+
+    private static String textOf(BatteryRecord record) {
+        return new SimpleDateFormat("dd/MM HH:mm", Locale.US).format(new Date(record.timeMs))
+                + " · " + record.percent + " %"
+                + " · " + (record.charger ? "con cargador" : "sin cargador")
+                + " · " + withComma("%.1f", record.tenthsOfDegree / 10.0) + " °C"
+                + " · " + withComma("%.2f", record.millivolts / 1000.0) + " V";
+    }
+
+    /** Always with a comma, whatever the language of the tablet. */
+    private static String withComma(String format, double value) {
+        return String.format(Locale.US, format, value).replace('.', ',');
     }
 
     /** Tells whether the change between two records in a row can be measured. */

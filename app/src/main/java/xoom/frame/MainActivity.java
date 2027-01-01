@@ -142,7 +142,7 @@ public class MainActivity extends Activity {
         }
         carousel.stop();
         FrameSettings saved = store.load();
-        settings = new SettingsScreen(this, saved, this::applyChosen);
+        settings = new SettingsScreen(this, saved, battery.records(), this::applyChosen);
         addContentView(settings, new ViewGroup.LayoutParams(
                 ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT));
         folderSearch = new FolderSearch(settings, saved.folder);
