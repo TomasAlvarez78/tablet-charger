@@ -6,7 +6,7 @@ mismo commit. Los tests que se nombran están en la spec.
 ## 1. Datos y reglas
 
 - [x] 1.1 Guardar y leer anotaciones: `BatteryRecord` en `core`, con su línea de texto, los cuartos de hora y los 30 días, y `BatteryFile` en `power`, que agrega, lee y recorta. Todavía nadie los usa. Se verifica con `./gradlew check`, `BatteryRecordTest`: `isDueEveryQuarterOfAnHour`, `readsWhatWasSaved`, `rejectsDamagedRecords`, y `BatteryFileTest`: `keepsTheRecordsInOrder`, `startsEmpty`, `skipsDamagedRecords`, `survivesAnUnfinishedRecord`, `dropsRecordsOlderThanThirtyDays`, `keepsRecordsWhenTheDateGoesBack`
-- [ ] 1.2 Calcular los tres promedios y sus textos en `BatteryReport`, en `core`. Se verifica con `./gradlew check` y `BatteryReportTest`: `separatesUseFromCharging`, `weighsEachStretchByItsHours`, `measuresTheNight`, `ignoresChargingOutOfSight`, `ignoresAShortCut`, `ignoresAFullBattery`, `ignoresAClockChange`, `ignoresATimeZoneChange`, `ignoresARestart`, `ignoresAGapInUse`, `saysEachAverage`, `saysWhenChargingLosesBattery`, `asksForTwoHoursOfData`
+- [x] 1.2 Calcular los tres promedios y sus textos en `BatteryReport`, en `core`. Se verifica con `./gradlew check` y `BatteryReportTest`: `separatesUseFromCharging`, `weighsEachStretchByItsHours`, `measuresTheNight`, `ignoresChargingOutOfSight`, `ignoresAShortCut`, `ignoresAFullBattery`, `ignoresAClockChange`, `ignoresATimeZoneChange`, `ignoresARestart`, `ignoresAGapInUse`, `saysEachAverage`, `saysWhenChargingLosesBattery`, `asksForTwoHoursOfData`
 
 ## 2. La app anota y muestra
 
